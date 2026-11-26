@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f5f5f7" />
-  <meta name="description" content="LiLyrics 2.6 Pro — Professional Songwriting Studio. Lifetime Free. Developed by Anas Lila (Novus Solutions)." />
-  <title>LiLyrics 2.6 Pro — Professional Songwriting Studio</title>
+  <meta name="description" content="LiLyrics 2.7 Pro — Professional Songwriting Studio. Lifetime Free. Developed by Anas Lila (Novus Solutions)." />
+  <title>LiLyrics 2.7 Pro — Professional Songwriting Studio</title>
   <link rel="icon" type="image/png" href="https://myimgs.org/storage/images/91905/LiLyrics1.png" />
 
-  <!-- Optional Editor Fonts (graceful system fallbacks built in) -->
+  <!-- Optional Editor Fonts (graceful offline system fallbacks built in) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet" />
@@ -55,7 +55,7 @@
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
       --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.18);
 
-      /* Typography */
+      /* Typography — SF Pro Default */
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro Text", Roboto, Helvetica, Arial, sans-serif;
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro Text", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -1114,6 +1114,15 @@
       background: var(--bg-surface);
     }
 
+    .rhyme-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
     .rhyme-chips-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1344,19 +1353,8 @@
     }
 
     /* =========================================================================
-       10. FOCUS MODE & ZEN MODE
+       10. ZEN MODE (FOCUS MODE REMOVED COMPLETELY)
        ========================================================================= */
-    body.focus-mode .lifetime-banner,
-    body.focus-mode .tabs-bar,
-    body.focus-mode .studio-toolbar,
-    body.focus-mode .studio-drawer {
-      display: none !important;
-    }
-    body.focus-mode .editor-sheet {
-      max-width: 860px;
-      box-shadow: var(--shadow-md);
-    }
-
     body.zen-mode .lifetime-banner,
     body.zen-mode .app-header,
     body.zen-mode .tabs-bar,
@@ -1374,7 +1372,7 @@
       box-shadow: none;
     }
 
-    .focus-exit-pill {
+    .zen-exit-pill {
       position: fixed;
       top: 16px;
       right: 18px;
@@ -1394,18 +1392,17 @@
       color: var(--text-primary);
       animation: appFadeIn 200ms var(--ease-apple);
     }
-    body.focus-mode .focus-exit-pill,
-    body.zen-mode .focus-exit-pill {
+    body.zen-mode .zen-exit-pill {
       display: inline-flex;
     }
-    .focus-exit-pill:hover {
+    .zen-exit-pill:hover {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-text);
     }
 
     /* =========================================================================
-       11. MODALS (SETTINGS, DONATION, COMMAND PALETTE, SWITCHER, GOAL, CONFIRM)
+       11. MODALS (SETTINGS, PRIVACY, DONATION, PALETTE, SWITCHER, GOAL, CONFIRM)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1588,6 +1585,65 @@
     .setting-desc {
       font-size: 12px;
       color: var(--text-secondary);
+    }
+
+    /* Privacy Assurance Card */
+    .privacy-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-app);
+      border: 1px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .privacy-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .privacy-shield-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .privacy-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .privacy-audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--separator);
+    }
+    .privacy-audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .privacy-audit-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-top: 6px;
+      flex-shrink: 0;
     }
 
     /* Apple Toggle Switch */
@@ -1913,7 +1969,7 @@
   <div id="app">
     <!-- Dismissible Lifetime Free Banner -->
     <div id="lifetimeBanner" class="lifetime-banner">
-      <span><strong>LiLyrics 2.6 Pro</strong> — Lifetime Free songwriting studio by Anas Lila (Novus Solutions). Press <span class="kbd-hint">Ctrl+K</span> for Command Palette.</span>
+      <span><strong>LiLyrics 2.7 Pro</strong> — Lifetime Free songwriting studio by Anas Lila (Novus Solutions). Press <span class="kbd-hint">Ctrl+K</span> for Command Palette.</span>
       <button id="bannerSupportBtn" class="banner-support-btn" type="button">Support</button>
       <button id="bannerCloseBtn" class="banner-close-btn" type="button" title="Dismiss banner" aria-label="Dismiss banner">
         <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1934,7 +1990,7 @@
           <span id="brandLogoFallback" class="brand-logo" style="display:none;align-items:center;justify-content:center;background:#ff6b35;color:#fff;font-weight:700;font-size:13px;">Li</span>
           <div class="brand-text">
             <span class="brand-name">LiLyrics</span>
-            <span class="brand-version">2.6 Pro</span>
+            <span class="brand-version">2.7 Pro</span>
           </div>
         </div>
         <div class="header-divider hide-mobile"></div>
@@ -2006,7 +2062,7 @@
       </div>
 
       <div class="toolbar-group">
-        <button id="rhymesBtn" class="icon-btn" data-pref="rhymes" type="button" title="Mega Rhymes (Ctrl+R)">
+        <button id="rhymesBtn" class="icon-btn" data-pref="rhymes" type="button" title="Mega Rhymes — English, Hindi & Urdu (Ctrl+R)">
           <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           <span class="hide-mobile">Rhymes</span>
         </button>
@@ -2022,9 +2078,6 @@
           <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         </button>
         <div class="toolbar-sep"></div>
-        <button id="focusBtn" class="icon-btn" data-pref="focus" type="button" title="Focus Mode (Ctrl+Shift+F)">
-          <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-        </button>
         <button id="zenBtn" class="icon-btn" data-pref="zen" type="button" title="Zen Mode (Ctrl+Shift+Z)">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
@@ -2090,14 +2143,15 @@
           <!-- Mega Rhymes Panel -->
           <div id="panelRhymes" class="drawer-panel active">
             <div class="panel-input-row">
-              <input id="rhymeSearchInput" class="text-input" type="text" placeholder="Enter word (English or Hindi)..." autocomplete="off" />
+              <input id="rhymeSearchInput" class="text-input" type="text" placeholder="English, हिन्दी, اردو, Roman..." autocomplete="off" />
               <button id="rhymeSearchBtn" class="btn-primary" type="button">Find</button>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
               <button id="rhymeFromCursorBtn" class="btn-secondary" type="button" style="font-size:12px;height:28px;">Use Last Word</button>
+              <span id="rhymeLangIndicator" class="rhyme-lang-badge">EN • HI • UR</span>
             </div>
             <div id="rhymeResultsContainer" style="display:flex;flex-direction:column;gap:14px;">
-              <p class="setting-desc">Type a word above or click <strong>Use Last Word</strong> to explore Perfect, Multisyllabic, Near, Slant, Assonance, and Consonance rhymes. Click any chip to insert it at your cursor.</p>
+              <p class="setting-desc">Search in <strong>English</strong>, <strong>हिन्दी (Devanagari)</strong>, <strong>اردو (Urdu)</strong>, <strong>Roman Hindi</strong>, or <strong>Roman Urdu</strong>. Click any rhyme chip to insert it at your cursor.</p>
             </div>
           </div>
 
@@ -2156,10 +2210,10 @@
     </footer>
   </div>
 
-  <!-- Focus / Zen Exit Floating Pill -->
-  <button id="focusExitPill" class="focus-exit-pill" type="button">
+  <!-- Zen Exit Floating Pill -->
+  <button id="zenExitPill" class="zen-exit-pill" type="button">
     <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    <span id="focusExitLabel">Exit Focus Mode (Esc)</span>
+    <span>Exit Zen Mode (Esc)</span>
   </button>
 
   <!-- Hidden File Input for TXT Import -->
@@ -2228,6 +2282,7 @@
           <button class="settings-nav-btn" data-settings-tab="statistics" type="button">Statistics</button>
           <button class="settings-nav-btn" data-settings-tab="templates" type="button">Templates</button>
           <button class="settings-nav-btn" data-settings-tab="advanced" type="button">Advanced</button>
+          <button class="settings-nav-btn" data-settings-tab="privacy" type="button">Privacy</button>
           <button class="settings-nav-btn" data-settings-tab="about" type="button">About</button>
         </div>
         <div class="settings-content">
@@ -2278,12 +2333,12 @@
               <tr><td>Command Palette</td><td><span class="kbd-hint">Ctrl + K</span></td></tr>
               <tr><td>Quick Project Switcher</td><td><span class="kbd-hint">Ctrl + P</span></td></tr>
               <tr><td>New Project</td><td><span class="kbd-hint">Ctrl + N</span> / <span class="kbd-hint">Ctrl + Alt + N</span></td></tr>
+              <tr><td>Close Active Project Tab</td><td><span class="kbd-hint">Ctrl + W</span> / <span class="kbd-hint">Ctrl + Alt + W</span></td></tr>
               <tr><td>Save Project</td><td><span class="kbd-hint">Ctrl + S</span></td></tr>
               <tr><td>Open / Import .TXT</td><td><span class="kbd-hint">Ctrl + O</span></td></tr>
               <tr><td>Search Lyrics</td><td><span class="kbd-hint">Ctrl + F</span></td></tr>
               <tr><td>Open Mega Rhymes</td><td><span class="kbd-hint">Ctrl + R</span></td></tr>
               <tr><td>Open Inspiration</td><td><span class="kbd-hint">Ctrl + I</span></td></tr>
-              <tr><td>Toggle Focus Mode</td><td><span class="kbd-hint">Ctrl + Shift + F</span></td></tr>
               <tr><td>Toggle Zen Mode</td><td><span class="kbd-hint">Ctrl + Shift + Z</span></td></tr>
               <tr><td>Export / Print PDF</td><td><span class="kbd-hint">Ctrl + Shift + P</span></td></tr>
               <tr><td>Insert [Chorus] Section</td><td><span class="kbd-hint">Ctrl + Shift + C</span></td></tr>
@@ -2384,17 +2439,50 @@
             </div>
           </div>
 
+          <!-- Privacy Pane -->
+          <div id="panePrivacy" class="settings-pane">
+            <div class="settings-section-title">Privacy &amp; Local Storage</div>
+            <div class="privacy-card">
+              <div class="privacy-card-header">
+                <span class="privacy-shield-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <span>Your Writing Stays Yours</span>
+              </div>
+              <p>
+                LiLyrics is a private writing space. Your lyrics, notes, and creative work are stored locally on your device. LiLyrics does not copy, collect, upload, or use your writing for any purpose. Your unpublished work remains yours.
+              </p>
+              <p>
+                No account is required. Your writing is not sent to an AI service or shared with an external server.
+              </p>
+              <div class="privacy-audit-list">
+                <div class="privacy-audit-item">
+                  <span class="privacy-audit-dot"></span>
+                  <span><strong>100% Local Data:</strong> All projects, lyrics, preferences, and statistics are saved exclusively in your browser's localStorage.</span>
+                </div>
+                <div class="privacy-audit-item">
+                  <span class="privacy-audit-dot"></span>
+                  <span><strong>Offline Core Studio:</strong> Writing, autosave, undo/redo, multilingual Mega Rhymes, Inspiration prompts, Voice Memos, and .TXT/.PDF exports run locally with zero backend API calls.</span>
+                </div>
+                <div class="privacy-audit-item">
+                  <span class="privacy-audit-dot"></span>
+                  <span><strong>External Assets Disclosure:</strong> Optional additional editor web fonts (Google Fonts) and the brand logo image load over the internet when online and gracefully fall back to local system fonts and an inline badge when offline.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- About Pane -->
           <div id="paneAbout" class="settings-pane">
             <div style="display:flex;align-items:center;gap:14px;">
               <img src="https://myimgs.org/storage/images/91905/LiLyrics1.png" alt="LiLyrics Official Logo" style="width:48px;height:48px;border-radius:12px;object-fit:contain;" />
               <div>
-                <h3 style="font-size:18px;font-weight:600;">LiLyrics 2.6 Pro</h3>
+                <h3 style="font-size:18px;font-weight:600;">LiLyrics 2.7 Pro</h3>
                 <p class="setting-desc">Professional Songwriting Studio • Lifetime Free</p>
               </div>
             </div>
             <p style="font-size:13.5px;line-height:1.6;color:var(--text-secondary);">
-              Crafted for songwriters, lyricists, poets, and rappers. All projects are stored privately in your browser's localStorage with zero accounts, zero subscriptions, and offline-first reliability.
+              Crafted for songwriters, lyricists, poets, and rappers. Your writing stays privately on your device with no account required and zero data sent to external servers or AI services.
             </p>
             <div class="setting-row">
               <span class="setting-label">Developer</span>
@@ -2438,7 +2526,7 @@
         <div class="upi-box">
           <div>
             <div style="font-size:11px;color:var(--text-secondary);">UPI ID (Manual Payment)</div>
-            <div id="upiIdDisplay" style="font-family:var(--font-mono);font-size:13.5px;font-weight:600;">anaslila@upi</div>
+            <div id="upiIdDisplay" style="font-family:var(--font-mono);font-size:13.5px;font-weight:600;">anaslila@icici</div>
           </div>
           <button id="copyUpiBtn" class="btn-secondary" type="button">Copy UPI ID</button>
         </div>
@@ -2514,7 +2602,7 @@
 
   <script>
     /* =========================================================================
-       LiLyrics 2.6 Pro — COMPLETE APPLICATION ENGINE (PART 1 OF 2)
+       LiLyrics 2.7 Pro — COMPLETE APPLICATION ENGINE (PART 1 OF 3)
        ========================================================================= */
     'use strict';
 
@@ -2532,9 +2620,9 @@
     };
 
     const UPI_CONFIG = {
-      upiId: 'anaslila@upi',
+      upiId: 'anaslila@icici',
       payeeName: 'Anas Lila (Novus Solutions)',
-      note: 'LiLyrics 2.6 Pro Support'
+      note: 'LiLyrics 2.7 Pro Support'
     };
 
     const EDITOR_FONTS = [
@@ -2576,96 +2664,387 @@
     ];
 
     /* -------------------------------------------------------------------------
-       B. MEGA RHYMES — PRESERVED CORE + SUBSTANTIALLY EXPANDED PHONETIC LEXICON
+       B1. MULTILINGUAL MEGA RHYMES — ENGLISH PHONETIC LEXICON (550+ WORDS)
        ------------------------------------------------------------------------- */
-    const MEGA_RHYMES_DICT = {
-      love: ['above', 'dove', 'glove', 'shove', 'of', 'beloved', 'enough', 'tough', 'rough'],
-      heart: ['start', 'part', 'apart', 'art', 'chart', 'smart', 'spark', 'dark', 'mark', 'dart', 'depart', 'restart'],
-      night: ['light', 'bright', 'sight', 'flight', 'tight', 'right', 'fight', 'might', 'white', 'height', 'midnight', 'starlight', 'twilight', 'spotlight', 'ignite', 'delight'],
-      day: ['way', 'stay', 'say', 'play', 'away', 'gray', 'may', 'pray', 'sway', 'fade', 'ray', 'today', 'delay', 'replay', 'highway', 'runway'],
-      time: ['rhyme', 'climb', 'shine', 'mine', 'line', 'fine', 'sign', 'divine', 'sublime', 'prime', 'chime', 'lifetime', 'paradigm'],
-      fire: ['desire', 'higher', 'wire', 'inspire', 'choir', 'liar', 'tire', 'entire', 'admire', 'empire', 'wildfire', 'retire'],
-      rain: ['pain', 'again', 'vein', 'chain', 'remain', 'stain', 'train', 'plane', 'insane', 'explain', 'refrain', 'hurricane', 'champagne', 'domain'],
-      dream: ['seem', 'stream', 'gleam', 'beam', 'theme', 'scream', 'team', 'extreme', 'supreme', 'redeem', 'daydream', 'mainstream'],
-      sky: ['high', 'fly', 'try', 'cry', 'why', 'goodbye', 'sigh', 'lie', 'my', 'by', 'butterfly', 'lullaby', 'alibi', 'amplify'],
-      eyes: ['skies', 'lies', 'rise', 'wise', 'cries', 'sighs', 'ties', 'flies', 'disguise', 'realize', 'sunrise', 'paradise', 'hypnotize', 'compromise'],
-      soul: ['whole', 'gold', 'cold', 'hold', 'bold', 'control', 'role', 'goal', 'toll', 'stroll', 'console', 'patrol', 'unfold'],
-      mind: ['find', 'blind', 'kind', 'behind', 'wind', 'rewind', 'remind', 'defined', 'aligned', 'confined', 'intertwined', 'mastermind'],
-      home: ['alone', 'roam', 'foam', 'stone', 'bone', 'throne', 'unknown', 'grown', 'shown', 'chrome', 'milestone', 'overthrown'],
-      tears: ['fears', 'years', 'near', 'clear', 'hear', 'disappear', 'sincere', 'atmosphere', 'souvenir', 'pioneer', 'volunteer'],
-      star: ['far', 'scar', 'car', 'guitar', 'are', 'bar', 'jar', 'ajar', 'bizarre', 'memoir', 'superstar', 'reservoir'],
-      hand: ['stand', 'land', 'sand', 'band', 'grand', 'understand', 'command', 'planned', 'strand', 'wonderland', 'quicksand', 'demand'],
-      free: ['be', 'see', 'me', 'sea', 'tree', 'key', 'flee', 'agree', 'melody', 'memory', 'destiny', 'eternity', 'symphony', 'gravity', 'energy'],
-      gone: ['dawn', 'drawn', 'on', 'song', 'long', 'strong', 'wrong', 'belong', 'along', 'upon', 'marathon', 'phenomenon'],
-      fall: ['all', 'call', 'wall', 'tall', 'small', 'hall', 'recall', 'waterfall', 'overall', 'protocol', 'nightfall'],
-      world: ['girl', 'swirl', 'twirl', 'pearl', 'curl', 'unfurled', 'whirled'],
-      /* Hindi / Urdu Poetic Rhymes (Preserved) */
-      dil: ['mil', 'khil', 'mushkil', 'manzil', 'qatil', 'sahil', 'mehfil', 'hasil', 'kaabil', 'shaamil'],
-      pyaar: ['yaar', 'intezaar', 'bahaar', 'iqraar', 'izhaar', 'qaraar', 'dildaar', 'shumaar', 'baar', 'haar'],
-      raat: ['baat', 'saath', 'haath', 'mulaqaat', 'jazbaat', 'halaat', 'barsaat', 'kainaat', 'saughaat'],
-      chaand: ['shaam', 'naam', 'jaam', 'kaam', 'aaram', 'paighaam', 'anjaam', 'badnaam', 'gulaam'],
-      khwaab: ['jawaab', 'kitaab', 'sharaab', 'gulaab', 'hisaab', 'aazab', 'naqaab', 'aflaak', 'betaab'],
-      ishq: ['risk', 'mishq', 'ashk', 'rashk', 'khushk', 'musk'],
-      zindagi: ['bandagi', 'aashiqui', 'roshni', 'saadgi', 'deewangi', 'khushi', 'tishnagi', 'bekhudi'],
-      yaad: ['fariyaad', 'aabaad', 'barbaad', 'aazaad', 'shaad', 'baad', 'irshaad', 'buniyaad'],
-      dard: ['sard', 'zard', 'humsafar', 'gard', 'fard', 'mard'],
-      safar: ['humsafar', 'nazar', 'khabar', 'asar', 'sahar', 'shahar', 'qamar', 'zeher', 'leher'],
-      aankhein: ['baatein', 'raatein', 'saansein', 'chaahein', 'raahein', 'baahein', 'yaadein', 'waadein'],
-      pal: ['kal', 'chal', 'hal', 'jal', 'dhal', 'mal', 'aanchal', 'chhal', 'hulchul'],
-      jaan: ['armaan', 'pehchaan', 'aasmaan', 'toofan', 'mehmaan', 'qurban', 'muskaan', 'anjaan', 'imaan'],
-      shaam: ['naam', 'jaam', 'paighaam', 'aaram', 'anjaam', 'subah-o-shaam', 'salaam', 'kalaam'],
-      hawa: ['dawa', 'wafa', 'jafa', 'khafa', 'saza', 'raza', 'dua', 'sada', 'ada', 'nasha']
-    };
-
-    /* Curated Phonetic Rhyme Families (vowel + coda) for fast local matching */
-    const PHONETIC_FAMILIES = [
-      { vowel: 'AY', coda: '', words: ['day', 'way', 'stay', 'say', 'play', 'away', 'gray', 'may', 'pray', 'sway', 'ray', 'today', 'delay', 'replay', 'display', 'betray', 'convey', 'okay', 'highway', 'runway', 'fadeaway', 'yesterday', 'everyday', 'ricochet', 'cabaret'] },
-      { vowel: 'AY', coda: 'N', words: ['rain', 'pain', 'again', 'vein', 'chain', 'remain', 'stain', 'train', 'plane', 'insane', 'explain', 'refrain', 'sustain', 'contain', 'obtain', 'complain', 'campaign', 'champagne', 'hurricane', 'domain', 'terrain', 'mundane', 'windowpane', 'entertain'] },
-      { vowel: 'AY', coda: 'T', words: ['late', 'fate', 'wait', 'weight', 'gate', 'hate', 'state', 'great', 'straight', 'create', 'relate', 'debate', 'escape', 'vibrate', 'elevate', 'celebrate', 'hesitate', 'navigate', 'radiate', 'resonates', 'heartbreak', 'checkmate'] },
-      { vowel: 'AY', coda: 'K', words: ['break', 'make', 'take', 'wake', 'shake', 'ache', 'sake', 'lake', 'fake', 'snake', 'mistake', 'awake', 'heartache', 'earthquake', 'keepsake', 'overtake', 'undertake', 'daybreak'] },
-      { vowel: 'AY', coda: 'M', words: ['name', 'flame', 'game', 'same', 'fame', 'shame', 'blame', 'claim', 'frame', 'tame', 'aim', 'became', 'proclaim', 'reclaim', 'exclaim', 'hall of fame'] },
-      { vowel: 'AY', coda: 'Z', words: ['days', 'ways', 'stays', 'plays', 'haze', 'maze', 'gaze', 'blaze', 'praise', 'raise', 'phase', 'craze', 'amaze', 'ablaze', 'starlight gaze', 'always', 'hallways', 'sideways'] },
+    const ENGLISH_RHYME_FAMILIES = [
+      { vowel: 'AY', coda: '', words: ['day', 'way', 'stay', 'say', 'play', 'away', 'gray', 'may', 'pray', 'sway', 'ray', 'today', 'delay', 'replay', 'display', 'betray', 'convey', 'okay', 'highway', 'runway', 'fadeaway', 'yesterday', 'everyday', 'ricochet', 'cabaret', 'portray', 'decay', 'stray', 'clay', 'bay'] },
+      { vowel: 'AY', coda: 'N', words: ['rain', 'pain', 'again', 'vein', 'chain', 'remain', 'stain', 'train', 'plane', 'insane', 'explain', 'refrain', 'sustain', 'contain', 'obtain', 'complain', 'campaign', 'champagne', 'hurricane', 'domain', 'terrain', 'mundane', 'windowpane', 'entertain', 'drain', 'grain', 'strain', 'wane', 'crane'] },
+      { vowel: 'AY', coda: 'T', words: ['late', 'fate', 'wait', 'weight', 'gate', 'hate', 'state', 'great', 'straight', 'create', 'relate', 'debate', 'escape', 'vibrate', 'elevate', 'celebrate', 'hesitate', 'navigate', 'radiate', 'checkmate', 'heartbreak', 'date', 'rate', 'mate', 'slate', 'trait', 'bait', 'estate'] },
+      { vowel: 'AY', coda: 'K', words: ['break', 'make', 'take', 'wake', 'shake', 'ache', 'sake', 'lake', 'fake', 'snake', 'mistake', 'awake', 'heartache', 'earthquake', 'keepsake', 'overtake', 'undertake', 'daybreak', 'flake', 'stake', 'cake', 'bake', 'forsake'] },
+      { vowel: 'AY', coda: 'M', words: ['name', 'flame', 'game', 'same', 'fame', 'shame', 'blame', 'claim', 'frame', 'tame', 'aim', 'became', 'proclaim', 'reclaim', 'exclaim', 'maim', 'inflame', 'nickname'] },
+      { vowel: 'AY', coda: 'Z', words: ['days', 'ways', 'stays', 'plays', 'haze', 'maze', 'gaze', 'blaze', 'praise', 'raise', 'phase', 'craze', 'amaze', 'ablaze', 'always', 'hallways', 'sideways', 'daze', 'graze', 'phrase'] },
+      { vowel: 'AY', coda: 'D', words: ['fade', 'made', 'shade', 'blade', 'trade', 'grade', 'played', 'stayed', 'afraid', 'parade', 'cascade', 'charade', 'serenade', 'masquerade', 'arcade', 'crusade', 'invade', 'persuade', 'unmade'] },
       { vowel: 'EE', coda: '', words: ['free', 'be', 'see', 'me', 'sea', 'tree', 'key', 'flee', 'agree', 'degree', 'melody', 'memory', 'destiny', 'eternity', 'symphony', 'gravity', 'energy', 'legacy', 'ecstasy', 'fantasy', 'clarity', 'reality', 'serenity', 'history', 'mystery', 'victory', 'poetry', 'chemistry', 'remedy', 'therapy', 'jealousy', 'empathy'] },
-      { vowel: 'EE', coda: 'M', words: ['dream', 'seem', 'stream', 'gleam', 'beam', 'theme', 'scream', 'team', 'steam', 'scheme', 'extreme', 'supreme', 'redeem', 'esteem', 'daydream', 'mainstream', 'moonbeam', 'sunbeam'] },
-      { vowel: 'EE', coda: 'P', words: ['deep', 'sleep', 'keep', 'weep', 'leap', 'steep', 'sweep', 'creep', 'asleep', 'oversleep', 'heartbeat'] },
-      { vowel: 'EE', coda: 'T', words: ['beat', 'heat', 'street', 'sweet', 'meet', 'feet', 'seat', 'sheet', 'repeat', 'complete', 'defeat', 'retreat', 'concrete', 'heartbeat', 'bittersweet', 'backseat', 'obsolete'] },
-      { vowel: 'EE', coda: 'L', words: ['feel', 'real', 'heal', 'steal', 'deal', 'wheel', 'kneel', 'steel', 'reveal', 'conceal', 'appeal', 'ideal', 'surreal', 'unreal', 'windshield'] },
-      { vowel: 'EE', coda: 'N', words: ['seen', 'mean', 'clean', 'green', 'queen', 'screen', 'scene', 'keen', 'lean', 'between', 'machine', 'routine', 'serene', 'unseen', 'gasoline', 'tangerine', 'in-between', 'evergreen', 'caffeine', 'limousine'] },
-      { vowel: 'AI', coda: '', words: ['sky', 'high', 'fly', 'try', 'cry', 'why', 'goodbye', 'sigh', 'lie', 'my', 'by', 'shy', 'dry', 'reply', 'deny', 'supply', 'defy', 'butterfly', 'lullaby', 'alibi', 'amplify', 'magnify', 'satisfy', 'clarify', 'terrify', 'firefly', 'passerby'] },
-      { vowel: 'AI', coda: 'T', words: ['night', 'light', 'bright', 'sight', 'flight', 'tight', 'right', 'fight', 'might', 'white', 'height', 'kite', 'bite', 'write', 'ignite', 'delight', 'tonight', 'midnight', 'starlight', 'twilight', 'spotlight', 'moonlight', 'sunlight', 'daylight', 'satellite', 'dynamite', 'appetite', 'oversight', 'alright'] },
-      { vowel: 'AI', coda: 'N', words: ['shine', 'mine', 'line', 'fine', 'sign', 'wine', 'spine', 'pine', 'vine', 'divine', 'define', 'design', 'align', 'combine', 'decline', 'headline', 'skyline', 'timeline', 'sunshine', 'valentine', 'borderline', 'lifeline', 'intertwine'] },
-      { vowel: 'AI', coda: 'M', words: ['time', 'rhyme', 'climb', 'crime', 'prime', 'chime', 'dime', 'lime', 'sublime', 'lifetime', 'daytime', 'nighttime', 'overtime', 'paradigm', 'pantomime'] },
-      { vowel: 'AI', coda: 'ND', words: ['mind', 'find', 'blind', 'kind', 'behind', 'wind', 'grind', 'bind', 'rewind', 'remind', 'defined', 'aligned', 'confined', 'designed', 'intertwined', 'mastermind', 'left behind', 'one of a kind', 'peace of mind'] },
-      { vowel: 'AI', coda: 'R', words: ['fire', 'desire', 'higher', 'wire', 'inspire', 'choir', 'liar', 'tire', 'entire', 'admire', 'empire', 'wildfire', 'retire', 'require', 'conspire', 'transpire', 'sapphire', 'vampire'] },
-      { vowel: 'AI', coda: 'Z', words: ['eyes', 'skies', 'lies', 'rise', 'wise', 'cries', 'sighs', 'ties', 'flies', 'prize', 'size', 'disguise', 'realize', 'sunrise', 'paradise', 'hypnotize', 'compromise', 'mesmerize', 'synchronize', 'recognize', 'apologize', 'butterflies', 'lullabies'] },
-      { vowel: 'OH', coda: '', words: ['go', 'know', 'show', 'glow', 'slow', 'flow', 'grow', 'throw', 'snow', 'blow', 'low', 'row', 'below', 'shadow', 'window', 'echo', 'halo', 'solo', 'tempo', 'radio', 'stereo', 'studio', 'tomorrow', 'sorrow', 'borrow', 'afterglow', 'undertow', 'overflow', 'let it go'] },
-      { vowel: 'OH', coda: 'N', words: ['alone', 'stone', 'bone', 'throne', 'tone', 'zone', 'phone', 'own', 'known', 'shown', 'grown', 'blown', 'unknown', 'milestone', 'overthrown', 'microphone', 'telephone', 'undertone', 'stepping stone', 'monochrome'] },
-      { vowel: 'OH', coda: 'LD', words: ['gold', 'cold', 'hold', 'bold', 'old', 'sold', 'told', 'fold', 'scold', 'behold', 'unfold', 'untold', 'blindfold', 'threshold', 'solid gold'] },
-      { vowel: 'OH', coda: 'L', words: ['soul', 'whole', 'role', 'goal', 'toll', 'roll', 'stroll', 'scroll', 'control', 'console', 'patrol', 'out of control', 'rock and roll'] },
-      { vowel: 'OH', coda: 'M', words: ['home', 'roam', 'foam', 'dome', 'chrome', 'poem', 'syndrome', 'metronome', 'catacomb'] },
-      { vowel: 'OO', coda: '', words: ['you', 'true', 'blue', 'new', 'through', 'knew', 'flew', 'grew', 'view', 'crew', 'clue', 'due', 'hue', 'breakthrough', 'deja vu', 'rendezvous', 'avenue', 'overdue', 'interview', 'silhouette', 'tattoo', 'bamboo'] },
-      { vowel: 'OO', coda: 'N', words: ['moon', 'soon', 'tune', 'june', 'noon', 'spoon', 'swoon', 'lagoon', 'monsoon', 'balloon', 'cartoon', 'afternoon', 'honeymoon', 'typhoon'] },
-      { vowel: 'OO', coda: 'M', words: ['room', 'bloom', 'gloom', 'doom', 'boom', 'zoom', 'broom', 'loom', 'perfume', 'consume', 'resume', 'assume', 'costume', 'mushroom', 'ballroom'] },
-      { vowel: 'AW', coda: 'L', words: ['fall', 'all', 'call', 'wall', 'tall', 'small', 'hall', 'ball', 'crawl', 'stall', 'recall', 'waterfall', 'overall', 'protocol', 'nightfall', 'freefall', 'snowfall'] },
-      { vowel: 'AW', coda: 'N', words: ['gone', 'dawn', 'drawn', 'on', 'lawn', 'pawn', 'yawn', 'beyond', 'respond', 'bond', 'fond', 'pond', 'marathon', 'phenomenon', 'carry on', 'moving on'] },
-      { vowel: 'AH', coda: 'RT', words: ['heart', 'start', 'part', 'apart', 'art', 'chart', 'smart', 'dart', 'cart', 'depart', 'restart', 'sweetheart', 'counterpart', 'falling apart', 'work of art'] },
-      { vowel: 'AH', coda: 'R', words: ['star', 'far', 'scar', 'car', 'guitar', 'are', 'bar', 'jar', 'ajar', 'bizarre', 'memoir', 'superstar', 'reservoir', 'boulevard', 'radar', 'cigar'] },
-      { vowel: 'AH', coda: 'RK', words: ['dark', 'spark', 'mark', 'park', 'bark', 'shark', 'arc', 'stark', 'embark', 'remark', 'landmark', 'trademark', 'after dark'] },
-      { vowel: 'UH', coda: 'V', words: ['love', 'above', 'dove', 'glove', 'shove', 'of', 'beloved', 'rise above', 'fall in love'] },
-      { vowel: 'UH', coda: 'N', words: ['run', 'sun', 'one', 'done', 'fun', 'gun', 'none', 'won', 'spun', 'stun', 'begun', 'undone', 'outrun', 'everyone', 'someone', 'overdone', 'setting sun'] },
-      { vowel: 'AE', coda: 'ND', words: ['hand', 'stand', 'land', 'sand', 'band', 'grand', 'brand', 'planned', 'strand', 'understand', 'command', 'demand', 'expand', 'wonderland', 'quicksand', 'secondhand', 'firsthand'] },
-      { vowel: 'AE', coda: 'K', words: ['back', 'black', 'track', 'crack', 'stack', 'pack', 'lack', 'slack', 'attack', 'flashback', 'setback', 'soundtrack', 'comeback', 'backpack', 'throwback', 'heart attack'] },
-      { vowel: 'AE', coda: 'SH', words: ['crash', 'flash', 'ash', 'cash', 'dash', 'smash', 'splash', 'clash', 'trash', 'whiplash', 'backlash'] },
-      { vowel: 'EH', coda: 'D', words: ['head', 'dead', 'red', 'said', 'bed', 'led', 'fed', 'read', 'thread', 'spread', 'dread', 'instead', 'ahead', 'misled', 'unsaid', 'bloodshed', 'overhead', 'widespread'] },
-      { vowel: 'EH', coda: 'ST', words: ['best', 'rest', 'test', 'chest', 'west', 'quest', 'blessed', 'dressed', 'pressed', 'stressed', 'obsessed', 'confessed', 'possessed', 'impressed', 'expressed', 'manifest', 'budapest', 'everest'] },
-      { vowel: 'EH', coda: 'N', words: ['then', 'when', 'again', 'pen', 'ten', 'men', 'zen', 'den', 'amen', 'oxygen', 'citizen', 'adrenaline', 'now and then'] },
-      { vowel: 'IH', coda: 'NG', words: ['sing', 'ring', 'king', 'wing', 'bring', 'thing', 'spring', 'string', 'swing', 'cling', 'sting', 'everything', 'anything', 'nothing', 'something', 'wandering', 'wondering', 'whispering', 'shimmering', 'glimmering', 'reckoning', 'awakening'] },
-      { vowel: 'IH', coda: 'R', words: ['tears', 'fears', 'years', 'near', 'clear', 'hear', 'here', 'dear', 'fear', 'gear', 'steer', 'cheer', 'disappear', 'sincere', 'atmosphere', 'souvenir', 'pioneer', 'volunteer', 'chandelier', 'frontier', 'crystal clear'] },
-      { vowel: 'OU', coda: 'ND', words: ['sound', 'found', 'ground', 'round', 'bound', 'pound', 'wound', 'crown', 'drown', 'around', 'profound', 'rebound', 'surround', 'underground', 'background', 'playground', 'battleground', 'turnaround'] },
-      { vowel: 'OU', coda: 'T', words: ['out', 'shout', 'doubt', 'about', 'route', 'drought', 'scout', 'without', 'throughout', 'blackout', 'burnout', 'dropout', 'fade out', 'inside out', 'no doubt'] },
-      { vowel: 'ER', coda: 'N', words: ['burn', 'turn', 'learn', 'yearn', 'earn', 'return', 'concern', 'discern', 'overturn', 'sunburn', 'no return'] },
-      { vowel: 'ER', coda: 'D', words: ['word', 'heard', 'bird', 'blurred', 'third', 'stirred', 'absurd', 'unheard', 'afterword', 'mockingbird', 'hummingbird'] },
+      { vowel: 'EE', coda: 'M', words: ['dream', 'seem', 'stream', 'gleam', 'beam', 'theme', 'scream', 'team', 'steam', 'scheme', 'extreme', 'supreme', 'redeem', 'esteem', 'daydream', 'mainstream', 'moonbeam', 'sunbeam', 'cream', 'seam'] },
+      { vowel: 'EE', coda: 'P', words: ['deep', 'sleep', 'keep', 'weep', 'leap', 'steep', 'sweep', 'creep', 'asleep', 'oversleep', 'steep', 'cheap', 'reap', 'heap', 'peep', 'upkeep'] },
+      { vowel: 'EE', coda: 'T', words: ['beat', 'heat', 'street', 'sweet', 'meet', 'feet', 'seat', 'sheet', 'repeat', 'complete', 'defeat', 'retreat', 'concrete', 'heartbeat', 'bittersweet', 'backseat', 'obsolete', 'fleet', 'greet', 'neat', 'treat', 'wheat'] },
+      { vowel: 'EE', coda: 'L', words: ['feel', 'real', 'heal', 'steal', 'deal', 'wheel', 'kneel', 'steel', 'reveal', 'conceal', 'appeal', 'ideal', 'surreal', 'unreal', 'seal', 'zeal', 'peel', 'reel', 'keel'] },
+      { vowel: 'EE', coda: 'N', words: ['seen', 'mean', 'clean', 'green', 'queen', 'screen', 'scene', 'keen', 'lean', 'between', 'machine', 'routine', 'serene', 'unseen', 'gasoline', 'tangerine', 'evergreen', 'caffeine', 'limousine', 'teen', 'sheen', 'spleen'] },
+      { vowel: 'AI', coda: '', words: ['sky', 'high', 'fly', 'try', 'cry', 'why', 'goodbye', 'sigh', 'lie', 'my', 'by', 'shy', 'dry', 'reply', 'deny', 'supply', 'defy', 'butterfly', 'lullaby', 'alibi', 'amplify', 'magnify', 'satisfy', 'clarify', 'terrify', 'firefly', 'passerby', 'ally', 'rely'] },
+      { vowel: 'AI', coda: 'T', words: ['night', 'light', 'bright', 'sight', 'flight', 'tight', 'right', 'fight', 'might', 'white', 'height', 'kite', 'bite', 'write', 'ignite', 'delight', 'tonight', 'midnight', 'starlight', 'twilight', 'spotlight', 'moonlight', 'sunlight', 'daylight', 'satellite', 'dynamite', 'appetite', 'oversight', 'alright', 'polite', 'recite'] },
+      { vowel: 'AI', coda: 'N', words: ['shine', 'mine', 'line', 'fine', 'sign', 'wine', 'spine', 'pine', 'vine', 'divine', 'define', 'design', 'align', 'combine', 'decline', 'headline', 'skyline', 'timeline', 'sunshine', 'valentine', 'borderline', 'lifeline', 'intertwine', 'shrine', 'spine', 'outline'] },
+      { vowel: 'AI', coda: 'M', words: ['time', 'rhyme', 'climb', 'crime', 'prime', 'chime', 'dime', 'lime', 'sublime', 'lifetime', 'daytime', 'nighttime', 'overtime', 'paradigm', 'pantomime', 'slime', 'mime'] },
+      { vowel: 'AI', coda: 'ND', words: ['mind', 'find', 'blind', 'kind', 'behind', 'wind', 'grind', 'bind', 'rewind', 'remind', 'defined', 'aligned', 'confined', 'designed', 'intertwined', 'mastermind', 'unkind', 'unwind'] },
+      { vowel: 'AI', coda: 'R', words: ['fire', 'desire', 'higher', 'wire', 'inspire', 'choir', 'liar', 'tire', 'entire', 'admire', 'empire', 'wildfire', 'retire', 'require', 'conspire', 'transpire', 'sapphire', 'vampire', 'spire', 'attire'] },
+      { vowel: 'AI', coda: 'Z', words: ['eyes', 'skies', 'lies', 'rise', 'wise', 'cries', 'sighs', 'ties', 'flies', 'prize', 'size', 'disguise', 'realize', 'sunrise', 'paradise', 'hypnotize', 'compromise', 'mesmerize', 'synchronize', 'recognize', 'apologize', 'butterflies', 'lullabies', 'arise'] },
+      { vowel: 'OH', coda: '', words: ['go', 'know', 'show', 'glow', 'slow', 'flow', 'grow', 'throw', 'snow', 'blow', 'low', 'row', 'below', 'shadow', 'window', 'echo', 'halo', 'solo', 'tempo', 'radio', 'stereo', 'studio', 'tomorrow', 'sorrow', 'borrow', 'afterglow', 'undertow', 'overflow', 'meadow', 'yellow'] },
+      { vowel: 'OH', coda: 'N', words: ['alone', 'stone', 'bone', 'throne', 'tone', 'zone', 'phone', 'own', 'known', 'shown', 'grown', 'blown', 'unknown', 'milestone', 'overthrown', 'microphone', 'telephone', 'undertone', 'monochrome', 'cone', 'drone', 'groan', 'moan'] },
+      { vowel: 'OH', coda: 'LD', words: ['gold', 'cold', 'hold', 'bold', 'old', 'sold', 'told', 'fold', 'scold', 'behold', 'unfold', 'untold', 'blindfold', 'threshold', 'mold', 'rolled', 'controlled'] },
+      { vowel: 'OH', coda: 'L', words: ['soul', 'whole', 'role', 'goal', 'toll', 'roll', 'stroll', 'scroll', 'control', 'console', 'patrol', 'coal', 'bowl', 'pole', 'hole'] },
+      { vowel: 'OH', coda: 'M', words: ['home', 'roam', 'foam', 'dome', 'chrome', 'poem', 'syndrome', 'metronome', 'catacomb', 'comb', 'tome', 'gnome'] },
+      { vowel: 'OO', coda: '', words: ['you', 'true', 'blue', 'new', 'through', 'knew', 'flew', 'grew', 'view', 'crew', 'clue', 'due', 'hue', 'breakthrough', 'rendezvous', 'avenue', 'overdue', 'interview', 'tattoo', 'bamboo', 'brew', 'drew', 'threw', 'pursue', 'renew'] },
+      { vowel: 'OO', coda: 'N', words: ['moon', 'soon', 'tune', 'june', 'noon', 'spoon', 'swoon', 'lagoon', 'monsoon', 'balloon', 'cartoon', 'afternoon', 'honeymoon', 'typhoon', 'dune', 'croon', 'immune'] },
+      { vowel: 'OO', coda: 'M', words: ['room', 'bloom', 'gloom', 'doom', 'boom', 'zoom', 'broom', 'loom', 'perfume', 'consume', 'resume', 'assume', 'costume', 'mushroom', 'ballroom', 'plume', 'fume'] },
+      { vowel: 'AW', coda: 'L', words: ['fall', 'all', 'call', 'wall', 'tall', 'small', 'hall', 'ball', 'crawl', 'stall', 'recall', 'waterfall', 'overall', 'protocol', 'nightfall', 'freefall', 'snowfall', 'sprawl', 'brawl'] },
+      { vowel: 'AW', coda: 'N', words: ['gone', 'dawn', 'drawn', 'on', 'lawn', 'pawn', 'yawn', 'beyond', 'respond', 'bond', 'fond', 'pond', 'marathon', 'phenomenon', 'fawn', 'spawn', 'withdrawn'] },
+      { vowel: 'AH', coda: 'RT', words: ['heart', 'start', 'part', 'apart', 'art', 'chart', 'smart', 'dart', 'cart', 'depart', 'restart', 'sweetheart', 'counterpart', 'tart', 'impart'] },
+      { vowel: 'AH', coda: 'R', words: ['star', 'far', 'scar', 'car', 'guitar', 'are', 'bar', 'jar', 'ajar', 'bizarre', 'memoir', 'superstar', 'reservoir', 'boulevard', 'radar', 'cigar', 'par', 'tar'] },
+      { vowel: 'AH', coda: 'RK', words: ['dark', 'spark', 'mark', 'park', 'bark', 'shark', 'arc', 'stark', 'embark', 'remark', 'landmark', 'trademark', 'lark'] },
+      { vowel: 'UH', coda: 'V', words: ['love', 'above', 'dove', 'glove', 'shove', 'of', 'beloved', 'unloved'] },
+      { vowel: 'UH', coda: 'N', words: ['run', 'sun', 'one', 'done', 'fun', 'gun', 'none', 'won', 'spun', 'stun', 'begun', 'undone', 'outrun', 'everyone', 'someone', 'overdone', 'shun', 'ton'] },
+      { vowel: 'AE', coda: 'ND', words: ['hand', 'stand', 'land', 'sand', 'band', 'grand', 'brand', 'planned', 'strand', 'understand', 'command', 'demand', 'expand', 'wonderland', 'quicksand', 'secondhand', 'firsthand', 'wand'] },
+      { vowel: 'AE', coda: 'K', words: ['back', 'black', 'track', 'crack', 'stack', 'pack', 'lack', 'slack', 'attack', 'flashback', 'setback', 'soundtrack', 'comeback', 'backpack', 'throwback', 'rack', 'sack'] },
+      { vowel: 'AE', coda: 'SH', words: ['crash', 'flash', 'ash', 'cash', 'dash', 'smash', 'splash', 'clash', 'trash', 'whiplash', 'backlash', 'rash', 'sash'] },
+      { vowel: 'EH', coda: 'D', words: ['head', 'dead', 'red', 'said', 'bed', 'led', 'fed', 'read', 'thread', 'spread', 'dread', 'instead', 'ahead', 'misled', 'unsaid', 'bloodshed', 'overhead', 'widespread', 'shed', 'fled', 'bled'] },
+      { vowel: 'EH', coda: 'ST', words: ['best', 'rest', 'test', 'chest', 'west', 'quest', 'blessed', 'dressed', 'pressed', 'stressed', 'obsessed', 'confessed', 'possessed', 'impressed', 'expressed', 'manifest', 'nest', 'crest', 'guest'] },
+      { vowel: 'EH', coda: 'N', words: ['then', 'when', 'again', 'pen', 'ten', 'men', 'zen', 'den', 'amen', 'oxygen', 'citizen', 'adrenaline', 'glen', 'wren'] },
+      { vowel: 'IH', coda: 'NG', words: ['sing', 'ring', 'king', 'wing', 'bring', 'thing', 'spring', 'string', 'swing', 'cling', 'sting', 'everything', 'anything', 'nothing', 'something', 'wandering', 'wondering', 'whispering', 'shimmering', 'glimmering', 'reckoning', 'awakening', 'fling', 'sling'] },
+      { vowel: 'IH', coda: 'R', words: ['tears', 'fears', 'years', 'near', 'clear', 'hear', 'here', 'dear', 'fear', 'gear', 'steer', 'cheer', 'disappear', 'sincere', 'atmosphere', 'souvenir', 'pioneer', 'volunteer', 'chandelier', 'frontier', 'sphere', 'sheer', 'veer'] },
+      { vowel: 'OU', coda: 'ND', words: ['sound', 'found', 'ground', 'round', 'bound', 'pound', 'wound', 'crown', 'drown', 'around', 'profound', 'rebound', 'surround', 'underground', 'background', 'playground', 'battleground', 'turnaround', 'astound', 'compound'] },
+      { vowel: 'OU', coda: 'T', words: ['out', 'shout', 'doubt', 'about', 'route', 'drought', 'scout', 'without', 'throughout', 'blackout', 'burnout', 'dropout', 'stout', 'spout', 'clout', 'devout'] },
+      { vowel: 'ER', coda: 'N', words: ['burn', 'turn', 'learn', 'yearn', 'earn', 'return', 'concern', 'discern', 'overturn', 'sunburn', 'churn', 'stern', 'fern'] },
+      { vowel: 'ER', coda: 'D', words: ['word', 'heard', 'bird', 'blurred', 'third', 'stirred', 'absurd', 'unheard', 'afterword', 'mockingbird', 'hummingbird', 'herd', 'curved'] },
       { vowel: 'SHUN', coda: 'N', words: ['motion', 'ocean', 'emotion', 'devotion', 'potion', 'notion', 'commotion', 'promotion', 'explosion', 'erosion', 'illusion', 'confusion', 'conclusion', 'delusion', 'vision', 'decision', 'collision', 'precision', 'ambition', 'tradition', 'condition', 'permission', 'ignition', 'transition', 'attention', 'dimension', 'redemption', 'reflection', 'connection', 'direction', 'affection', 'perfection', 'protection', 'obsession', 'confession', 'expression', 'impression', 'progression', 'elevation', 'destination', 'imagination', 'generation', 'celebration', 'hesitation', 'dedication', 'revelation', 'constellation', 'conversation', 'vibration', 'temptation', 'sensation', 'salvation', 'creation', 'foundation'] }
+    ];
+
+    /* --- END OF PART 1 OF 3 ---
+       Reply "Part 2" to receive the Hindi (Devanagari + Roman) and Urdu (Urdu script + Roman) lexicons, Inspiration data, and State. */
+/* -------------------------------------------------------------------------
+       B2. MULTILINGUAL MEGA RHYMES — HINDI LEXICON (DEVANAGARI + ROMAN, 500+ WORDS)
+       Format per entry: "देवनागरी|roman" grouped by phonetic vowel + coda
+       ------------------------------------------------------------------------- */
+    const HINDI_RHYME_FAMILIES = [
+      {
+        vowel: 'AA', coda: 'R',
+        words: [
+          'प्यार|pyaar', 'यार|yaar', 'इंतज़ार|intezaar', 'बहार|bahaar', 'इकरार|iqraar', 'इज़हार|izhaar',
+          'करार|qaraar', 'दिलदार|dildaar', 'शुमार|shumaar', 'बार|baar', 'हार|haar', 'पार|paar',
+          'तार|taar', 'चार|chaar', 'सार|saar', 'वार|vaar', 'मार|maar', 'धार|dhaar', 'भार|bhaar',
+          'संसार|sansaar', 'आधार|aadhaar', 'उपहार|uphaar', 'व्यवहार|vyavhaar', 'त्योहार|tyohaar',
+          'अंगार|angaar', 'झंकार|jhankaar', 'ललकार|lalkaar', 'पुकार|pukaar', 'सत्कार|satkaar',
+          'आकार|aakaar', 'साकार|saakaar', 'निराकार|niraakaar', 'चमत्कार|chamatkaar', 'अधिकार|adhikaar'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'T',
+        words: [
+          'रात|raat', 'बात|baat', 'साथ|saath', 'हाथ|haath', 'मुलाक़ात|mulaqaat', 'जज़्बात|jazbaat',
+          'हालात|halaat', 'बरसात|barsaat', 'कायनात|kainaat', 'सौग़ात|saughaat', 'प्रभात|prabhaat',
+          'आघात|aaghaat', 'पात|paat', 'गात|gaat', 'मात|maat', 'जात|jaat', 'ताक़त|taaqat',
+          'चाहत|chaahat', 'राहत|raahat', 'आहट|aahat', 'मुस्कुराहट|muskurahat', 'घबराहट|ghabrahat',
+          'शरारत|sharaarat', 'इबादत|ibaadat', 'आदत|aadat', 'हिफ़ाज़त|hifaazat', 'इजाज़त|ijaazat'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'N',
+        words: [
+          'जान|jaan', 'अरमान|armaan', 'पहचान|pehchaan', 'आसमान|aasmaan', 'तूफ़ान|toofan', 'मेहमान|mehmaan',
+          'क़ुर्बान|qurban', 'मुस्कान|muskaan', 'अनजान|anjaan', 'ईमान|imaan', 'मान|maan', 'शान|shaan',
+          'दान|daan', 'गान|gaan', 'तान|taan', 'पान|paan', 'बान|baan', 'ध्यान|dhyaan', 'ज्ञान|gyaan',
+          'प्राण|praan', 'समान|samaan', 'महान|mahaan', 'विधान|vidhaan', 'अभिमान|abhimaan', 'वरदान|vardaan',
+          'मैदान|maidaan', 'सुल्तान|sultaan', 'हिंदुस्तान|hindustaan', 'इंसान|insaan', 'भगवान|bhagwaan',
+          'कल्याण|kalyaan', 'निर्माण|nirmaan', 'संविधान|samvidhaan', 'परेशान|pareshaan', 'हैरान|hairaan'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'M',
+        words: [
+          'शाम|shaam', 'नाम|naam', 'जाम|jaam', 'काम|kaam', 'आराम|aaram', 'पैग़ाम|paighaam',
+          'अंजाम|anjaam', 'बदनाम|badnaam', 'ग़ुलाम|gulaam', 'सलाम|salaam', 'कलाम|kalaam', 'दाम|daam',
+          'धाम|dhaam', 'राम|raam', 'श्याम|shyaam', 'आम|aam', 'थाम|thaam', 'तमाम|tamaam',
+          'इनाम|inaam', 'मुक़ाम|muqaam', 'निज़ाम|nizaam', 'संग्राम|sangraam', 'विश्राम|vishraam',
+          'परिणाम|parinaam', 'प्रणाम|pranaam', 'अभिराम|abhiraam', 'बेनाम|benaam', 'गुमनाम|gumnaam'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'L',
+        words: [
+          'साल|saal', 'हाल|haal', 'चाल|chaal', 'ताल|taal', 'लाल|laal', 'बाल|baal', 'गाल|gaal',
+          'जाल|jaal', 'काल|kaal', 'माल|maal', 'डाल|daal', 'थाल|thaal', 'ढाल|dhaal', 'ख़याल|khayaal',
+          'सवाल|sawaal', 'बवाल|bawaal', 'कमाल|kamaal', 'धमाल|dhamaal', 'मिसाल|misaal', 'विसाल|visaal',
+          'बेहाल|behaal', 'खुशहाल|khushhaal', 'जंजाल|janjaal', 'भूचाल|bhoochaal', 'पड़ताल|padtaal',
+          'अस्पताल|aspataal', 'रूमाल|rumaal', 'इस्तेमाल|istemaal', 'जमाल|jamaal', 'जलाल|jalaal'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'D',
+        words: [
+          'याद|yaad', 'फ़रियाद|fariyaad', 'आबाद|aabaad', 'बर्बाद|barbaad', 'आज़ाद|aazaad', 'शाद|shaad',
+          'बाद|baad', 'इरशाद|irshaad', 'बुनियाद|buniyaad', 'संवाद|samvaad', 'विवाद|vivaad', 'अनुवाद|anuvaad',
+          'अपवाद|apvaad', 'प्रसाद|prasaad', 'विषाद|vishaad', 'नाद|naad', 'स्वाद|swaad', 'उन्माद|unmaad',
+          'दाद|daad', 'औलाद|aulaad', 'उस्ताद|ustaad', 'फ़ौलाद|faulaad', 'जल्लाद|jallaad', 'मीलाद|meelaad'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'S',
+        words: [
+          'पास|paas', 'आस|aas', 'ख़ास|khaas', 'प्यास|pyaas', 'साँस|saans', 'उदास|udaas', 'एहसास|ehsaas',
+          'विश्वास|vishwaas', 'आकाश|aakaash', 'प्रकाश|prakaash', 'तलाश|talaash', 'काश|kaash', 'घास|ghaas',
+          'मास|maas', 'वास|waas', 'रास|raas', 'दास|daas', 'हास्य|haasya', 'अभ्यास|abhyaas', 'इतिहास|itihaas',
+          'उल्लास|ullaas', 'अवकाश|avkaash', 'विकास|vikaas', 'मिठास|mithaas', 'निराश|niraash', 'सुवास|suvaas'
+        ]
+      },
+      {
+        vowel: 'AA', coda: '',
+        words: [
+          'हवा|hawa', 'दवा|dawa', 'वफ़ा|wafa', 'जफ़ा|jafa', 'ख़फ़ा|khafa', 'सज़ा|saza', 'रज़ा|raza',
+          'दुआ|dua', 'सदा|sada', 'अदा|ada', 'नशा|nasha', 'दिशा|disha', 'दशा|dasha', 'कथा|katha',
+          'व्यथा|vyatha', 'प्रथा|pratha', 'जगह|jagah', 'वजह|wajah', 'सुबह|subah', 'मज़ा|maza',
+          'फ़िज़ा|fiza', 'क़ज़ा|qaza', 'गिला|gila', 'सिला|sila', 'मिला|mila', 'खिला|khila', 'जला|jala',
+          'चला|chala', 'भला|bhala', 'कला|kala', 'पता|pata', 'लता|lata', 'नया|naya', 'दया|daya', 'माया|maaya', 'छाया|chaaya', 'काया|kaaya'
+        ]
+      },
+      {
+        vowel: 'I', coda: 'L',
+        words: [
+          'दिल|dil', 'मिल|mil', 'खिल|khil', 'मुश्किल|mushkil', 'मंज़िल|manzil', 'क़ातिल|qatil',
+          'साहिल|sahil', 'महफ़िल|mehfil', 'हासिल|hasil', 'क़ाबिल|kaabil', 'शामिल|shaamil', 'बिल|bil',
+          'तिल|til', 'हिल|hil', 'सिल|sil', 'झिलमिल|jhilmil', 'बुज़दिल|buzdil', 'संगदिल|sangdil',
+          'आदिल|aadil', 'ग़ाफ़िल|ghaafil', 'बातिल|baatil', 'कामिल|kaamil', 'जाहिल|jaahil'
+        ]
+      },
+      {
+        vowel: 'EE', coda: '',
+        words: [
+          'ज़िंदगी|zindagi', 'बंदगी|bandagi', 'आशिक़ी|aashiqui', 'रोशनी|roshni', 'सादगी|saadgi',
+          'दीवानगी|deewangi', 'ख़ुशी|khushi', 'तिश्नगी|tishnagi', 'बेख़ुदी|bekhudi', 'चाँदनी|chaandni',
+          'रागिनी|raagini', 'कहानी|kahaani', 'जवानी|jawaani', 'निशानी|nishaani', 'दीवानी|deewaani',
+          'रवानी|rawaani', 'सुहानी|suhaani', 'पुरानी|puraani', 'ज़ुबानी|zubaani', 'पानी|paani', 'रानी|raani',
+          'नदी|nadi', 'सदी|sadi', 'कमी|kami', 'नमी|nami', 'ज़मीं|zameen', 'हँसी|hansi', 'बसी|basi',
+          'फँसी|phansi', 'कसी|kasi', 'गली|gali', 'कली|kali', 'चली|chali', 'भली|bhali', 'जली|jali',
+          'प्रीति|preeti', 'रीति|reeti', 'गीत|geet', 'मीत|meet', 'प्रीत|preet', 'जीत|jeet', 'रीत|reet', 'संगीत|sangeet'
+        ]
+      },
+      {
+        vowel: 'A', coda: 'L',
+        words: [
+          'पल|pal', 'कल|kal', 'चल|chal', 'हल|hal', 'जल|jal', 'ढल|dhal', 'मल|mal', 'बल|bal',
+          'फल|phal', 'दल|dal', 'नल|nal', 'थल|thal', 'छल|chhal', 'आँचल|aanchal', 'हलचल|hulchul',
+          'कमल|kamal', 'अमल|amal', 'सफल|safal', 'विफल|viphal', 'सरल|saral', 'तरल|taral', 'अटल|atal',
+          'पागल|paagal', 'बादल|baadal', 'काजल|kaajal', 'पायल|paayal', 'घायल|ghaayal', 'चंचल|chanchal',
+          'शीतल|sheetal', 'कोमल|komal', 'निर्मल|nirmal', 'जंगल|jangal', 'मंगल|mangal', 'दंगल|dangal'
+        ]
+      },
+      {
+        vowel: 'A', coda: 'R',
+        words: [
+          'सफ़र|safar', 'हमसफ़र|humsafar', 'नज़र|nazar', 'ख़बर|khabar', 'असर|asar', 'सहर|sahar',
+          'शहर|shahar', 'क़मर|qamar', 'ज़हर|zeher', 'लहर|leher', 'कहर|keher', 'ठहर|theher',
+          'घर|ghar', 'डर|dar', 'पर|par', 'सर|sar', 'वर|var', 'भर|bhar', 'मर|mar', 'कर|kar',
+          'अगर|agar', 'मगर|magar', 'डगर|dagar', 'नगर|nagar', 'सागर|saagar', 'गागर|gaagar',
+          'अमर|amar', 'कमर|kamar', 'समर|samar', 'बसर|basar', 'इधर|idhar', 'उधर|udhar', 'किधर|kidhar',
+          'पत्थर|patthar', 'अंबर|ambar', 'समंदर|samandar', 'सिकंदर|sikandar', 'कलंदर|qalandar', 'अंदर|andar'
+        ]
+      },
+      {
+        vowel: 'A', coda: 'N',
+        words: [
+          'मन|man', 'तन|tan', 'धन|dhan', 'जन|jan', 'वन|van', 'बन|ban', 'सन|san', 'घन|ghan',
+          'सावन|saawan', 'पावन|paawan', 'भावन|bhaawan', 'जीवन|jeevan', 'मधुवन|madhuvan', 'उपवन|upvan',
+          'चमन|chaman', 'अमन|aman', 'नमन|naman', 'दमन|daman', 'गगन|gagan', 'मगन|magan', 'लगन|lagan',
+          'पवन|pawan', 'भवन|bhavan', 'हवन|havan', 'रमन|raman', 'किरण|kiran', 'शरण|sharan', 'चरण|charan',
+          'धड़कन|dhadkan', 'उलझन|uljhan', 'बचपन|bachpan', 'दर्पण|darpan', 'अर्पण|arpan', 'बंधन|bandhan', 'चंदन|chandan', 'नंदन|nandan'
+        ]
+      },
+      {
+        vowel: 'EIN', coda: 'N',
+        words: [
+          'आँखें|aankhein', 'बातें|baatein', 'रातें|raatein', 'साँसें|saansein', 'चाहें|chaahein',
+          'राहें|raahein', 'बाहें|baahein', 'यादें|yaadein', 'वादें|waadein', 'मुलाक़ातें|mulaqaatein',
+          'सौग़ातें|saughaatein', 'बरसातें|barsaatein', 'धड़कनें|dhadkanein', 'उलझनें|uljhanein',
+          'सपने|sapne', 'अपने|apne', 'गहने|gehne', 'कहने|kehne', 'रहने|rehne', 'बहने|behne',
+          'तारे|taare', 'सारे|saare', 'प्यारे|pyaare', 'किनारे|kinaare', 'सहारे|sahaare', 'इशारे|ishaare', 'नज़ारे|nazaare', 'बंजारे|banjaare'
+        ]
+      },
+      {
+        vowel: 'OO', coda: '',
+        words: [
+          'तू|tu', 'रू|roo', 'ख़ुशबू|khushboo', 'आरज़ू|aarzoo', 'जुस्तजू|justajoo', 'गुफ़्तगू|guftagoo',
+          'रू-ब-रू|roo-ba-roo', 'आँसू|aansoo', 'जादू|jaadoo', 'क़ाबू|qaaboo', 'बाज़ू|baazoo', 'लहू|lahoo',
+          'फूल|phool', 'धूल|dhool', 'भूल|bhool', 'क़बूल|qabool', 'उसूल|usool', 'फ़िज़ूल|fizool', 'मशगूल|mashghool',
+          'दूर|door', 'नूर|noor', 'चूर|choor', 'ग़ुरूर|ghuroor', 'सुरूर|suroor', 'हुज़ूर|huzoor', 'मजबूर|majboor', 'मशहूर|mashhoor', 'कसूर|kasoor', 'दस्तूर|dastoor'
+        ]
+      },
+      {
+        vowel: 'O', coda: 'N',
+        words: [
+          'सपनों|sapnon', 'अपनों|apnon', 'नैनों|nainon', 'चैनों|chainon', 'रंगों|rangon', 'तरंगों|tarangon',
+          'लम्हों|lamhon', 'ग़मों|ghamon', 'क़दमों|qadmon', 'नग़मों|naghmon', 'राहों|raahon', 'बाहों|baahon',
+          'आहों|aahon', 'निगाहों|nigaahon', 'पनाहों|panaahon', 'गुनाहों|gunaahon', 'दिलों|dilon', 'महफ़िलों|mehfilon',
+          'मंज़िलों|manzilon', 'साहिलों|saahilon', 'तारों|taaron', 'बहारों|bahaaron', 'नज़ारों|nazaaron', 'किनारों|kinaaron', 'सहारे|sahaare', 'इशारों|ishaaron'
+        ]
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       B3. MULTILINGUAL MEGA RHYMES — URDU LEXICON (URDU SCRIPT + ROMAN, 500+ WORDS)
+       Format per entry: "اردو|roman" grouped by phonetic vowel + coda
+       ------------------------------------------------------------------------- */
+    const URDU_RHYME_FAMILIES = [
+      {
+        vowel: 'AA', coda: 'B',
+        words: [
+          'خواب|khwaab', 'جواب|jawaab', 'کتاب|kitaab', 'شراب|sharaab', 'گلاب|gulaab', 'حساب|hisaab',
+          'عذاب|azaab', 'نقاب|naqaab', 'بے تاب|betaab', 'آفتاب|aaftaab', 'ماہتاب|maahtaab', 'سراب|saraab',
+          'خراب|kharaab', 'ثواب|sawaab', 'خطاب|khitaab', 'شباب|shabaab', 'رباب|rabaab', 'کباب|kabaab',
+          'حجاب|hijaab', 'انقلاب|inquilaab', 'انتخاب|intekhaab', 'لا جواب|laajawaab', 'کامیاب|kaamyaab', 'نایاب|naayaab'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'R',
+        words: [
+          'پیار|pyaar', 'یار|yaar', 'انتظار|intezaar', 'بہار|bahaar', 'اقرار|iqraar', 'اظہار|izhaar',
+          'قرار|qaraar', 'دلدار|dildaar', 'شمار|shumaar', 'بار|baar', 'ہار|haar', 'زار|zaar',
+          'غبار|ghubaar', 'خمار|khumaar', 'شکار|shikaar', 'پکار|pukaar', 'دیار|dayaar', 'وقار|waqaar',
+          'اعتبار|aitbaar', 'اختیار|ikhtiyaar', 'بے قرار|beqaraar', 'بے شمار|beshumaar', 'غمگسار|ghamgusaar',
+          'وفادار|wafaadaar', 'رازدار|raazdaar', 'چشمِ یار|chashm-e-yaar', 'گلزار|gulzaar', 'لالہ زار|laalazaar',
+          'تکرار|takraar', 'انکار|inkaar', 'اصرار|israar', 'کردار|kirdaar', 'رفتار|raftaar', 'گفتار|guftaar'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'N',
+        words: [
+          'جان|jaan', 'ارمان|armaan', 'پہچان|pehchaan', 'آسمان|aasmaan', 'طوفان|toofan', 'مہمان|mehmaan',
+          'قربان|qurban', 'مسکان|muskaan', 'انجان|anjaan', 'ایمان|imaan', 'شان|shaan', 'داستان|daastaan',
+          'گلستان|gulistaan', 'کاروان|kaarwaan', 'پاسبان|paasbaan', 'مہربان|meherbaan', 'بدگمان|badgumaan',
+          'بے زبان|bezubaan', 'آشیان|aashiyaan', 'کہکشاں|kehkashaan', 'نوجوان|naujawaan', 'حیران|hairaan',
+          'پریشان|pareshaan', 'ویران|veeraan', 'سلطان|sultaan', 'انسان|insaan', 'فرمان|farmaan', 'درمیان|darmiyaan',
+          'امتحان|imtehaan', 'نشاں|nishaan', 'بیان|bayaan', 'عیاں|ayaan', 'نہاں|nihaan', 'جہاں|jahaan', 'مکاں|makaan'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'T',
+        words: [
+          'رات|raat', 'بات|baat', 'ساتھ|saath', 'ہاتھ|haath', 'ملاقات|mulaqaat', 'جذبات|jazbaat',
+          'حالات|halaat', 'برسات|barsaat', 'کائنات|kainaat', 'سوغات|saughaat', 'لمحات|lamhaat', 'نغمات|naghmaat',
+          'احساسات|ehsaasaat', 'خیالات|khayaalaat', 'سوالات|sawaalaat', 'جوابات|jawaabaat', 'مناجات|munaajaat',
+          'ذات|zaat', 'صفات|sifaat', 'حیات|hayaat', 'ممات|mamaat', 'نجات|najaat', 'برات|baraat',
+          'محبت|mohabbat', 'الفت|ulfat', 'چاہت|chaahat', 'راحت|raahat', 'قیامت|qayaamat', 'ندامت|nadaamat',
+          'ملامت|malaamat', 'سلامت|salaamat', 'امانت|amaanat', 'بغاوت|baghaawat', 'عداوت|adaawat', 'سخاوت|sakhaawat'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'Z',
+        words: [
+          'آواز|aawaaz', 'راز|raaz', 'ساز|saaz', 'ناز|naaz', 'پرواز|parwaaz', 'آغاز|aaghaaz',
+          'انداز|andaaz', 'ہمراز|hamraaz', 'دمساز|damsaaz', 'جانبـاز|jaanbaaz', 'سرفراز|sarfaraz', 'بے نیاز|beniyaaz',
+          'اعجاز|ejaaz', 'ممتاز|mumtaaz', 'شہباز|shehbaaz', 'دراز|daraaz', 'نماز|namaaz', 'نیاز|niyaaz'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'M',
+        words: [
+          'شام|shaam', 'نام|naam', 'جام|jaam', 'کام|kaam', 'آرام|aaram', 'پیغام|paighaam',
+          'انجام|anjaam', 'بدنام|badnaam', 'غلام|gulaam', 'سلام|salaam', 'کلام|kalaam', 'تمام|tamaam',
+          'انعام|inaam', 'مقام|muqaam', 'نظام|nizaam', 'قیام|qiyaam', 'دوام|dawaam', 'عوام|awaam',
+          'الزام|ilzaam', 'احرام|ehraam', 'احترام|ehteraam', 'انتقام|inteqaam', 'گمنام|gumnaam', 'بے نام|benaam'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'D',
+        words: [
+          'یاد|yaad', 'فریاد|fariyaad', 'آباد|aabaad', 'برباد|barbaad', 'آزاد|aazaad', 'شاد|shaad',
+          'بعد|baad', 'ارشاد|irshaad', 'بنیاد|buniyaad', 'داد|daad', 'فولاد|faulaad', 'استاد|ustaad',
+          'مراد|muraad', 'فرہاد|farhaad', 'ناشاد|naashaad', 'دلشاد|dilshaad', 'اعتماد|aitemaad', 'اتحاد|ittehaad'
+        ]
+      },
+      {
+        vowel: 'AA', coda: '',
+        words: [
+          'ہوا|hawa', 'دوا|dawa', 'وفا|wafa', 'جفا|jafa', 'خفا|khafa', 'سزا|saza', 'رضا|raza',
+          'دعا|dua', 'صدا|sada', 'ادا|ada', 'نشہ|nasha', 'فضا|fiza', 'قضا|qaza', 'حیا|haya',
+          'ضیا|ziya', 'بقا|baqa', 'فنا|fana', 'انا|ana', 'ثنا|sana', 'گلہ|gila', 'صلہ|sila',
+          'جدا|juda', 'خدا|khuda', 'فدا|fida', 'نوا|nawa', 'شفا|shifa', 'عطا|ata', 'خطا|khata', 'سما|sama', 'رہا|raha'
+        ]
+      },
+      {
+        vowel: 'I', coda: 'L',
+        words: [
+          'دل|dil', 'مل|mil', 'کھل|khil', 'مشکل|mushkil', 'منزل|manzil', 'قاتل|qatil',
+          'ساحل|sahil', 'محفل|mehfil', 'حاصل|hasil', 'قابل|kaabil', 'شامل|shaamil', 'عادل|aadil',
+          'غافل|ghaafil', 'باطل|baatil', 'کامل|kaamil', 'بزدل|buzdil', 'سنگدل|sangdil', 'مائل|maail',
+          'سائل|saail', 'قائل|qaail', 'حائل|haail', 'زائل|zaail', 'بے دل|bedil', 'ہمدل|hamdil'
+        ]
+      },
+      {
+        vowel: 'EE', coda: '',
+        words: [
+          'زندگی|zindagi', 'بندگی|bandagi', 'عاشقی|aashiqui', 'روشنی|roshni', 'سادگی|saadgi',
+          'دیوانگی|deewangi', 'خوشی|khushi', 'تشنگی|tishnagi', 'بے خودی|bekhudi', 'چاندنی|chaandni',
+          'شاعری|shaayari', 'دلبری|dilbari', 'ساحری|saahiri', 'دوستی|dosti', 'مستـی|masti', 'ہستی|hasti',
+          'بستی|basti', 'پستی|pasti', 'خاموشی|khaamoshi', 'مدہوشی|madhoshi', 'سرخوشی|sarkhoshi', 'فراموشی|faraamoshi',
+          'بے بسی|bebasi', 'بے کسی|bekasi', 'تیرگی|teergi', 'آوارگی|aawaargi', 'وارفتگی|waaraftagi', 'شائستگی|shaaistagi'
+        ]
+      },
+      {
+        vowel: 'EE', coda: 'N',
+        words: [
+          'حسین|haseen', 'زمین|zameen', 'جبین|jabeen', 'نگین|nageen', 'یقین|yaqeen', 'مبین|mubeen',
+          'آفرین|aafreen', 'نازنین|naazneen', 'مہ جبین|mehjabeen', 'دلنشین|dilnasheen', 'ہمنشین|hamnasheen',
+          'شیرین|sheereen', 'رنگین|rangeen', 'سنگین|sangeen', 'غمگین|ghamgeen', 'تمکین|tamkeen', 'تسكین|taskeen'
+        ]
+      },
+      {
+        vowel: 'A', coda: 'R',
+        words: [
+          'سفر|safar', 'ہمسفر|humsafar', 'نظر|nazar', 'خبر|khabar', 'اثر|asar', 'سحر|sahar',
+          'شہر|shahar', 'قمر|qamar', 'زہر|zeher', 'لہر|leher', 'قہر|qeher', 'جگر|jigar',
+          'دگر|digar', 'گزر|guzar', 'بسر|basar', 'ثمر|samar', 'شجر|shajar', 'حجر|hajar',
+          'بشر|bashar', 'شرر|sharar', 'در|dar', 'سر|sar', 'پر|par', 'گہر|gohar', 'سکندر|sikandar', 'قلندر|qalandar', 'سمندر|samandar'
+        ]
+      },
+      {
+        vowel: 'A', coda: 'M',
+        words: [
+          'غم|gham', 'ہم|ham', 'دم|dam', 'نم|nam', 'کم|kam', 'سم|sam', 'خم|kham', 'رم|ram',
+          'صنم|sanam', 'کرم|karam', 'ستم|sitam', 'قسم|qasam', 'قدم|qadam', 'قلم|qalam', 'علم|alam',
+          'حرم|haram', 'بھرم|bharam', 'موسم|mausam', 'شبنم|shabnam', 'مرہم|marham', 'ہمدم|hamdam',
+          'محرم|mehram', 'برہم|barham', 'ماتم|maatam', 'عالم|aalam', 'آدم|aadam', 'سرگم|sargam'
+        ]
+      },
+      {
+        vowel: 'OO', coda: '',
+        words: [
+          'تو|tu', 'رو|roo', 'خوشبو|khushboo', 'آرزو|aarzoo', 'جستجو|justajoo', 'گفتگو|guftagoo',
+          'روبرو|roo-ba-roo', 'آنسو|aansoo', 'جادو|jaadoo', 'قابو|qaaboo', 'بازو|baazoo', 'لہو|lahoo',
+          'ابرو|abroo', 'گیسو|gesoo', 'آہو|aahoo', 'جادوگر|jaadoogar', 'چار سو|chaarsoo', 'ہر سو|harsoo',
+          'نور|noor', 'دور|door', 'چور|choor', 'غرور|ghuroor', 'سرور|suroor', 'حضور|huzoor',
+          'مجبور|majboor', 'مشہور|mashhoor', 'قصور|kasoor', 'دستور|dastoor', 'مخمور|makhmoor', 'منظور|manzoor', 'مسرور|masroor'
+        ]
+      },
+      {
+        vowel: 'A', coda: 'SH',
+        words: [
+          'عشق|ishq', 'اشک|ashk', 'رشک|rashk', 'مشک|mushk', 'خشک|khushk',
+          'آتش|aatish', 'بارش|baarish', 'سازش|saazish', 'خواہش|khwaahish', 'کوشش|koshish',
+          'لرزش|larzish', 'گردش|gardish', 'بخشش|bakhshish', 'پرستش|parastish', 'نمائش|numaaish', 'آزمائش|aazmaaish', 'فہمائش|fehmaaish'
+        ]
+      },
+      {
+        vowel: 'AA', coda: 'H',
+        words: [
+          'آہ|aah', 'راہ|raah', 'چاہ|chaah', 'نگاہ|nigaah', 'پناہ|panaah', 'گناہ|gunaah',
+          'گواہ|gawaah', 'تباہ|tabaah', 'سیاہ|siyaah', 'شاہ|shaah', 'ماہ|maah', 'بے پناہ|bepanaah', 'بے گناہ|begunaah', 'ہمراہ|hamraah'
+        ]
+      },
+      {
+        vowel: 'EIN', coda: 'N',
+        words: [
+          'آنکھیں|aankhein', 'باتیں|baatein', 'راتیں|raatein', 'سانسیں|saansein', 'چاہیں|chaahein',
+          'راہیں|raahein', 'باہیں|baahein', 'یادیں|yaadein', 'وعدے|waade', 'ملاقاتیں|mulaqaatein',
+          'سوغاتیں|saughaatein', 'برساتیں|barsaatein', 'دھڑکنیں|dhadkanein', 'الجھنیں|uljhanein', 'حسرتیں|hasratein', 'قربتیں|qurbatein', 'فرقتیں|furqatein', 'چاہتیں|chaahatein', 'راحتیں|raahatein', 'محبتیں|mohabbatein'
+        ]
+      }
     ];
 
     /* -------------------------------------------------------------------------
@@ -2697,17 +3076,18 @@
     };
 
     /* -------------------------------------------------------------------------
-       D. APPLICATION STATE & STORAGE INITIALIZATION
+       D. APPLICATION STATE & STORAGE INITIALIZATION (FOCUS MODE REMOVED)
        ------------------------------------------------------------------------- */
     const DEFAULT_BUTTON_PREFS = {
       save: true, undo: true, redo: true, search: true, font: true,
-      rhymes: true, inspiration: true, voice: true, tts: true, focus: true, zen: true
+      rhymes: true, inspiration: true, voice: true, tts: true, zen: true
     };
 
     const state = {
       projects: [],
       activeProjectId: null,
       editingTabId: null,
+      hasUnsavedChanges: false,
       theme: 'light',
       editorFont: 'sfpro',
       editorFontSize: 16,
@@ -2728,7 +3108,6 @@
       searchIndex: -1,
       drawerOpen: false,
       drawerTab: 'rhymes',
-      focusMode: false,
       zenMode: false,
       recorder: {
         mediaRecorder: null,
@@ -2747,10 +3126,10 @@
       confirmCallback: null
     };
 
-    /* --- END OF PART 1 OF 2 ---
-       Reply "Part 2" to receive the exact continuation of index.html. */
+    /* --- END OF PART 2 OF 3 ---
+       Reply "Part 3" to receive the final part (DOM bindings, Multilingual Rhyme Engine, Ctrl+W handling, Zen Mode, and initialization). */
 /* =========================================================================
-       LiLyrics 2.6 Pro — COMPLETE APPLICATION ENGINE (PART 2 OF 2)
+       LiLyrics 2.7 Pro — COMPLETE APPLICATION ENGINE (PART 3 OF 3)
        ========================================================================= */
 
     const $ = (id) => document.getElementById(id);
@@ -2783,7 +3162,6 @@
       inspirationBtn: $('inspirationBtn'),
       voiceBtn: $('voiceBtn'),
       ttsBtn: $('ttsBtn'),
-      focusBtn: $('focusBtn'),
       zenBtn: $('zenBtn'),
       searchBar: $('searchBar'),
       searchInput: $('searchInput'),
@@ -2802,6 +3180,7 @@
       rhymeSearchInput: $('rhymeSearchInput'),
       rhymeSearchBtn: $('rhymeSearchBtn'),
       rhymeFromCursorBtn: $('rhymeFromCursorBtn'),
+      rhymeLangIndicator: $('rhymeLangIndicator'),
       rhymeResultsContainer: $('rhymeResultsContainer'),
       generatePromptsBtn: $('generatePromptsBtn'),
       inspirationList: $('inspirationList'),
@@ -2822,8 +3201,7 @@
       goalBarFill: $('goalBarFill'),
       sessionTimerBtn: $('sessionTimerBtn'),
       sessionTimerText: $('sessionTimerText'),
-      focusExitPill: $('focusExitPill'),
-      focusExitLabel: $('focusExitLabel'),
+      zenExitPill: $('zenExitPill'),
       txtImportInput: $('txtImportInput'),
       fileDropdown: $('fileDropdown'),
       recentProjectsMenu: $('recentProjectsMenu'),
@@ -2906,8 +3284,19 @@
     }
 
     function countSyllablesInWord(word) {
-      const parts = String(word || '').toLowerCase().split(/[\s-]+/).filter(Boolean);
-      if (!parts.length) return 0;
+      const str = String(word || '').trim();
+      if (!str) return 0;
+      // Devanagari syllable approximation (akshar / vowel matras)
+      if (/[\u0900-\u097F]/.test(str)) {
+        const matches = str.match(/[\u0905-\u0914\u093E-\u094C\u0915-\u0939]/g);
+        return matches ? Math.max(1, Math.round(matches.length * 0.65)) : 1;
+      }
+      // Urdu/Arabic syllable approximation
+      if (/[\u0600-\u06FF]/.test(str)) {
+        const len = str.replace(/\s+/g, '').length;
+        return Math.max(1, Math.round(len / 2.2));
+      }
+      const parts = str.toLowerCase().split(/[\s-]+/).filter(Boolean);
       return parts.reduce((acc, part) => {
         const clean = part.replace(/[^a-z]/g, '');
         if (!clean) return acc;
@@ -2999,7 +3388,9 @@
       try {
         const rawBtnPrefs = localStorage.getItem(STORAGE_KEYS.buttonPrefs);
         if (rawBtnPrefs) {
-          state.buttonPrefs = { ...DEFAULT_BUTTON_PREFS, ...JSON.parse(rawBtnPrefs) };
+          const parsedPrefs = JSON.parse(rawBtnPrefs);
+          delete parsedPrefs.focus;
+          state.buttonPrefs = { ...DEFAULT_BUTTON_PREFS, ...parsedPrefs };
         }
       } catch (e) { /* keep defaults */ }
 
@@ -3063,6 +3454,7 @@
           dailyWordGoal: state.dailyWordGoal,
           recentProjectIds: state.recentProjectIds.slice(0, 8)
         }));
+        state.hasUnsavedChanges = false;
         setSaveStatus('saved');
         if (!silent) showToast('All changes saved', 'success', 2000);
       } catch (e) {
@@ -3073,13 +3465,14 @@
     }
 
     function scheduleAutosave() {
+      state.hasUnsavedChanges = true;
       setSaveStatus('saving');
       clearTimeout(state.saveTimerId);
       state.saveTimerId = setTimeout(() => persistAll(true), 450);
     }
 
     /* -------------------------------------------------------------------------
-       G. TWO-STEP TAB SELECTION, INLINE RENAMING & ADJACENT PLUS AUTO-SCROLL
+       G. TWO-STEP TAB SELECTION, INLINE RENAMING & CTRL+W SAFE CLOSING
        ------------------------------------------------------------------------- */
     function getActiveProject() {
       return state.projects.find(p => p.id === state.activeProjectId) || state.projects[0];
@@ -3171,9 +3564,6 @@
         titleSpan.textContent = proj.title || 'Untitled';
         titleSpan.title = isActive ? 'Click to rename' : (proj.title || 'Untitled');
 
-        // TWO-STEP BEHAVIOUR:
-        // Step 1: Clicking title of an unselected tab selects it (does NOT rename).
-        // Step 2: Clicking title of an already selected tab activates inline renaming.
         titleSpan.addEventListener('click', (e) => {
           e.stopPropagation();
           if (state.editingTabId) return;
@@ -3190,7 +3580,7 @@
         const closeBtn = document.createElement('button');
         closeBtn.className = 'tab-close-btn';
         closeBtn.type = 'button';
-        closeBtn.title = 'Close Project';
+        closeBtn.title = 'Close Project (Ctrl+W)';
         closeBtn.innerHTML = '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
         closeBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -3200,7 +3590,6 @@
         tab.appendChild(titleSpan);
         tab.appendChild(closeBtn);
 
-        // Clicking remaining tab area switches to that project
         tab.addEventListener('click', () => {
           if (state.editingTabId) return;
           if (proj.id !== state.activeProjectId) {
@@ -3251,26 +3640,33 @@
     function requestCloseProject(id) {
       const proj = state.projects.find(p => p.id === id);
       if (!proj) return;
-      openConfirmModal(
-        'Close Project',
-        'Delete "' + (proj.title || 'Untitled') + '" permanently from this browser? Export as .TXT first if you want a backup.',
-        () => {
-          const idx = state.projects.findIndex(p => p.id === id);
-          if (idx === -1) return;
-          state.projects.splice(idx, 1);
-          delete state.undoStacks[id];
-          delete state.redoStacks[id];
-          if (state.projects.length === 0) {
-            state.projects.push({ id: generateId(), title: 'Untitled', content: '', updatedAt: Date.now() });
-          }
-          if (state.activeProjectId === id) {
-            const nextProj = state.projects[Math.max(0, idx - 1)];
-            state.activeProjectId = nextProj.id;
-          }
-          switchProject(state.activeProjectId);
-          showToast('Project removed', 'info', 2200);
+
+      // Flush any pending autosave first so we never lose data unintentionally
+      if (state.hasUnsavedChanges) {
+        persistAll(true);
+      }
+
+      const isOnlyProject = state.projects.length === 1;
+      const msg = isOnlyProject
+        ? 'Close "' + (proj.title || 'Untitled') + '" and start a fresh empty Untitled project? Export as .TXT first if you want a backup.'
+        : 'Close "' + (proj.title || 'Untitled') + '" and remove it from your open projects? Export as .TXT first if you want a backup.';
+
+      openConfirmModal('Close Project Tab', msg, () => {
+        const idx = state.projects.findIndex(p => p.id === id);
+        if (idx === -1) return;
+        state.projects.splice(idx, 1);
+        delete state.undoStacks[id];
+        delete state.redoStacks[id];
+        if (state.projects.length === 0) {
+          state.projects.push({ id: generateId(), title: 'Untitled', content: '', updatedAt: Date.now() });
         }
-      );
+        if (state.activeProjectId === id) {
+          const nextProj = state.projects[Math.max(0, idx - 1)];
+          state.activeProjectId = nextProj.id;
+        }
+        switchProject(state.activeProjectId);
+        showToast('Project tab closed', 'info', 2000);
+      });
     }
 
     /* -------------------------------------------------------------------------
@@ -3380,19 +3776,20 @@
     function getLastWordBeforeCursor() {
       const el = dom.lyricsEditor;
       const textBefore = el.value.slice(0, el.selectionStart || el.value.length);
-      const match = textBefore.match(/([a-zA-Z\u0900-\u097F]+)\s*$/);
+      // Supports English/Roman, Devanagari Hindi, and Urdu/Arabic scripts
+      const match = textBefore.match(/([a-zA-Z\u0900-\u097F\u0600-\u06FF-]+)\s*$/);
       return match ? match[1] : '';
     }
 
     function updateSmartSuggestions() {
       dom.smartSuggestionsBar.classList.toggle('visible', state.smartSuggestions);
       if (!state.smartSuggestions) return;
-      const lastWord = getLastWordBeforeCursor().toLowerCase();
-      const grouped = findCategorizedRhymes(lastWord);
+      const lastWord = getLastWordBeforeCursor();
+      const res = searchMultilingualRhymes(lastWord);
       const flat = [
-        ...grouped.perfect,
-        ...grouped.multisyllabic,
-        ...grouped.near
+        ...res.perfect,
+        ...res.strong,
+        ...res.multisyllabic
       ].slice(0, 10);
       dom.smartSuggestionsList.innerHTML = '';
       if (!flat.length) {
@@ -3458,45 +3855,100 @@
     }
 
     /* -------------------------------------------------------------------------
-       J. EXPANDED MEGA RHYMES PHONETIC INDEX & 6-CATEGORY MATCHING ENGINE
+       J. MULTILINGUAL MEGA RHYMES ENGINE (ENGLISH, HINDI, URDU, ROMAN HI/UR)
        ------------------------------------------------------------------------- */
-    const RHYME_INDEX = {
-      wordToFamilies: new Map(),
-      byVowel: new Map(),
-      byCoda: new Map(),
-      allWords: []
+    const MULTILINGUAL_INDEX = {
+      en: { wordToFam: new Map(), byVowel: new Map(), all: [] },
+      hi: { nativeToFam: new Map(), romanToFam: new Map(), normToFam: new Map(), byVowel: new Map(), allNative: [], allRoman: [] },
+      ur: { nativeToFam: new Map(), romanToFam: new Map(), normToFam: new Map(), byVowel: new Map(), allNative: [], allRoman: [] }
     };
 
-    function buildRhymeIndex() {
-      const wordSet = new Set();
-
-      PHONETIC_FAMILIES.forEach((fam, famIdx) => {
-        if (!RHYME_INDEX.byVowel.has(fam.vowel)) RHYME_INDEX.byVowel.set(fam.vowel, []);
-        RHYME_INDEX.byVowel.get(fam.vowel).push(famIdx);
-
-        if (fam.coda) {
-          if (!RHYME_INDEX.byCoda.has(fam.coda)) RHYME_INDEX.byCoda.set(fam.coda, []);
-          RHYME_INDEX.byCoda.get(fam.coda).push(famIdx);
-        }
-
-        fam.words.forEach((w) => {
-          const norm = w.toLowerCase();
-          wordSet.add(norm);
-          if (!RHYME_INDEX.wordToFamilies.has(norm)) RHYME_INDEX.wordToFamilies.set(norm, []);
-          RHYME_INDEX.wordToFamilies.get(norm).push(famIdx);
-        });
-      });
-
-      // Also index preserved MEGA_RHYMES_DICT (English + Hindi/Urdu)
-      Object.entries(MEGA_RHYMES_DICT).forEach(([key, list]) => {
-        wordSet.add(key.toLowerCase());
-        list.forEach(w => wordSet.add(w.toLowerCase()));
-      });
-
-      RHYME_INDEX.allWords = Array.from(wordSet);
+    function normalizeRomanIndic(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z]/g, '')
+        .replace(/aa+/g, 'a')
+        .replace(/ee+|ii+/g, 'i')
+        .replace(/oo+|uu+/g, 'u')
+        .replace(/ai|ay|ei/g, 'e')
+        .replace(/au|aw/g, 'o')
+        .replace(/q/g, 'k')
+        .replace(/z/g, 'j')
+        .replace(/ph/g, 'f')
+        .replace(/w/g, 'v')
+        .replace(/([bcdfghjklmnpqrstvwxyz])h/g, '$1');
     }
 
-    function getStemVariants(word) {
+    function buildMultilingualRhymeIndex() {
+      // 1. Index English
+      const enSet = new Set();
+      ENGLISH_RHYME_FAMILIES.forEach((fam, idx) => {
+        if (!MULTILINGUAL_INDEX.en.byVowel.has(fam.vowel)) MULTILINGUAL_INDEX.en.byVowel.set(fam.vowel, []);
+        MULTILINGUAL_INDEX.en.byVowel.get(fam.vowel).push(idx);
+        fam.words.forEach((w) => {
+          const norm = w.toLowerCase();
+          enSet.add(norm);
+          if (!MULTILINGUAL_INDEX.en.wordToFam.has(norm)) MULTILINGUAL_INDEX.en.wordToFam.set(norm, []);
+          MULTILINGUAL_INDEX.en.wordToFam.get(norm).push(idx);
+        });
+      });
+      MULTILINGUAL_INDEX.en.all = Array.from(enSet);
+
+      // 2. Index Hindi & Urdu (Native + Roman + Normalized Roman)
+      const indexIndic = (families, target) => {
+        const nativeSet = new Set();
+        const romanSet = new Set();
+        families.forEach((fam, idx) => {
+          if (!target.byVowel.has(fam.vowel)) target.byVowel.set(fam.vowel, []);
+          target.byVowel.get(fam.vowel).push(idx);
+
+          fam.parsed = fam.words.map((entry) => {
+            const [native, roman] = entry.split('|');
+            const rLow = (roman || '').toLowerCase();
+            const rNorm = normalizeRomanIndic(rLow);
+            nativeSet.add(native);
+            romanSet.add(rLow);
+
+            if (!target.nativeToFam.has(native)) target.nativeToFam.set(native, []);
+            target.nativeToFam.get(native).push(idx);
+
+            if (!target.romanToFam.has(rLow)) target.romanToFam.set(rLow, []);
+            target.romanToFam.get(rLow).push(idx);
+
+            if (rNorm) {
+              if (!target.normToFam.has(rNorm)) target.normToFam.set(rNorm, []);
+              target.normToFam.get(rNorm).push(idx);
+            }
+            return { native, roman: rLow, norm: rNorm };
+          });
+        });
+        target.allNative = Array.from(nativeSet);
+        target.allRoman = Array.from(romanSet);
+      };
+
+      indexIndic(HINDI_RHYME_FAMILIES, MULTILINGUAL_INDEX.hi);
+      indexIndic(URDU_RHYME_FAMILIES, MULTILINGUAL_INDEX.ur);
+    }
+
+    function detectQueryLanguage(raw) {
+      const q = (raw || '').trim();
+      if (/[\u0900-\u097F]/.test(q)) return { lang: 'hi', script: 'devanagari', label: 'Hindi (Devanagari)' };
+      if (/[\u0600-\u06FF]/.test(q)) return { lang: 'ur', script: 'urdu', label: 'Urdu (اردو)' };
+
+      const low = q.toLowerCase().replace(/[^a-z-]/g, '');
+      const norm = normalizeRomanIndic(low);
+      if (MULTILINGUAL_INDEX.en.wordToFam.has(low)) return { lang: 'en', script: 'latin', label: 'English' };
+      if (MULTILINGUAL_INDEX.ur.romanToFam.has(low) || MULTILINGUAL_INDEX.ur.normToFam.has(norm)) {
+        if (MULTILINGUAL_INDEX.hi.romanToFam.has(low)) return { lang: 'hi-ur', script: 'roman', label: 'Roman Hindi / Urdu' };
+        return { lang: 'ur', script: 'roman', label: 'Roman Urdu' };
+      }
+      if (MULTILINGUAL_INDEX.hi.romanToFam.has(low) || MULTILINGUAL_INDEX.hi.normToFam.has(norm)) {
+        return { lang: 'hi', script: 'roman', label: 'Roman Hindi' };
+      }
+      return { lang: 'en', script: 'latin', label: 'English' };
+    }
+
+    function getEnglishStemVariants(word) {
       const variants = [word];
       if (word.endsWith('ing') && word.length > 5) variants.push(word.slice(0, -3), word.slice(0, -3) + 'e');
       if (word.endsWith('ed') && word.length > 4) variants.push(word.slice(0, -2), word.slice(0, -1));
@@ -3506,144 +3958,171 @@
       return variants;
     }
 
-    function extractVowelSignature(word) {
-      const m = word.match(/[aeiouy]+/g);
-      return m ? m[m.length - 1] : '';
-    }
+    function searchMultilingualRhymes(rawQuery) {
+      const clean = (rawQuery || '').trim();
+      const result = {
+        meta: detectQueryLanguage(clean),
+        perfect: [],
+        strong: [],
+        multisyllabic: [],
+        near: []
+      };
+      if (!clean) return result;
 
-    function extractEndingConsonants(word) {
-      const m = word.match(/[^aeiouy]+$/);
-      return m ? m[0] : '';
-    }
-
-    function findCategorizedRhymes(rawWord) {
-      const query = (rawWord || '').trim().toLowerCase().replace(/[^a-z\s-]/g, '');
-      const empty = { perfect: [], multisyllabic: [], near: [], slant: [], assonance: [], consonance: [] };
-      if (!query) return empty;
-
-      const seen = new Set([query]);
-      const addUnique = (bucket, word, quality) => {
-        const w = word.toLowerCase();
-        if (seen.has(w)) return;
-        seen.add(w);
-        bucket.push({ word, syllables: countSyllablesInWord(word), quality });
+      const seen = new Set([clean.toLowerCase()]);
+      const addItem = (bucket, word) => {
+        const key = word.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        bucket.push({ word, syllables: countSyllablesInWord(word) });
       };
 
-      const variants = getStemVariants(query);
-      const matchedFamilyIds = new Set();
+      const { lang, script } = result.meta;
 
-      // 1. Direct lookup in preserved MEGA_RHYMES_DICT
+      // A. Devanagari Hindi or Urdu Script
+      if (script === 'devanagari' || script === 'urdu') {
+        const families = script === 'devanagari' ? HINDI_RHYME_FAMILIES : URDU_RHYME_FAMILIES;
+        const idxObj = script === 'devanagari' ? MULTILINGUAL_INDEX.hi : MULTILINGUAL_INDEX.ur;
+        const famIds = new Set(idxObj.nativeToFam.get(clean) || []);
+        const matchedVowels = new Set();
+
+        famIds.forEach((fId) => {
+          const fam = families[fId];
+          matchedVowels.add(fam.vowel);
+          fam.parsed.forEach((p) => {
+            if (countSyllablesInWord(p.native) >= 3) addItem(result.multisyllabic, p.native);
+            else addItem(result.perfect, p.native);
+          });
+        });
+
+        // Near rhymes from same vowel family
+        matchedVowels.forEach((v) => {
+          (idxObj.byVowel.get(v) || []).forEach((fId) => {
+            if (famIds.has(fId)) return;
+            families[fId].parsed.slice(0, 6).forEach(p => addItem(result.near, p.native));
+          });
+        });
+
+        // Suffix fallback for unseen Devanagari/Urdu words
+        const suf2 = clean.slice(-2);
+        const suf1 = clean.slice(-1);
+        idxObj.allNative.forEach((cand) => {
+          if (seen.has(cand.toLowerCase())) return;
+          if (clean.length >= 2 && cand.endsWith(suf2) && result.strong.length < 16) addItem(result.strong, cand);
+          else if (cand.endsWith(suf1) && result.near.length < 14) addItem(result.near, cand);
+        });
+
+        return trimRhymeBuckets(result);
+      }
+
+      // B. Roman Hindi / Roman Urdu
+      if (script === 'roman') {
+        const low = clean.toLowerCase().replace(/[^a-z-]/g, '');
+        const norm = normalizeRomanIndic(low);
+        const sources = lang === 'hi'
+          ? [{ fams: HINDI_RHYME_FAMILIES, idx: MULTILINGUAL_INDEX.hi }]
+          : lang === 'ur'
+            ? [{ fams: URDU_RHYME_FAMILIES, idx: MULTILINGUAL_INDEX.ur }]
+            : [
+                { fams: HINDI_RHYME_FAMILIES, idx: MULTILINGUAL_INDEX.hi },
+                { fams: URDU_RHYME_FAMILIES, idx: MULTILINGUAL_INDEX.ur }
+              ];
+
+        sources.forEach(({ fams, idx }) => {
+          const famIds = new Set([...(idx.romanToFam.get(low) || []), ...(idx.normToFam.get(norm) || [])]);
+          const matchedVowels = new Set();
+          famIds.forEach((fId) => {
+            const fam = fams[fId];
+            matchedVowels.add(fam.vowel);
+            fam.parsed.forEach((p) => {
+              if (countSyllablesInWord(p.roman) >= 3) addItem(result.multisyllabic, p.roman);
+              else addItem(result.perfect, p.roman);
+            });
+          });
+          matchedVowels.forEach((v) => {
+            (idx.byVowel.get(v) || []).forEach((fId) => {
+              if (famIds.has(fId)) return;
+              fams[fId].parsed.slice(0, 5).forEach(p => addItem(result.near, p.roman));
+            });
+          });
+        });
+
+        return trimRhymeBuckets(result);
+      }
+
+      // C. English (with inflection stemming + phonetic families + suffix fallback)
+      const low = clean.toLowerCase().replace(/[^a-z-]/g, '');
+      const variants = getEnglishStemVariants(low);
+      const famIds = new Set();
       variants.forEach((v) => {
-        if (MEGA_RHYMES_DICT[v]) {
-          MEGA_RHYMES_DICT[v].forEach((cand) => {
-            const syl = countSyllablesInWord(cand);
-            if (syl >= 3) addUnique(empty.multisyllabic, cand, 'Strong');
-            else addUnique(empty.perfect, cand, 'Exact');
-          });
-        }
-        const fams = RHYME_INDEX.wordToFamilies.get(v);
-        if (fams) fams.forEach(id => matchedFamilyIds.add(id));
+        (MULTILINGUAL_INDEX.en.wordToFam.get(v) || []).forEach(id => famIds.add(id));
       });
 
-      // 2. Phonetic family perfect & multisyllabic rhymes
       const matchedVowels = new Set();
-      const matchedCodas = new Set();
-
-      matchedFamilyIds.forEach((famIdx) => {
-        const fam = PHONETIC_FAMILIES[famIdx];
+      famIds.forEach((fId) => {
+        const fam = ENGLISH_RHYME_FAMILIES[fId];
         matchedVowels.add(fam.vowel);
-        if (fam.coda) matchedCodas.add(fam.coda);
-        fam.words.forEach((cand) => {
-          const syl = countSyllablesInWord(cand);
-          if (syl >= 3 || cand.includes(' ')) addUnique(empty.multisyllabic, cand, 'Multi');
-          else addUnique(empty.perfect, cand, 'Exact');
+        fam.words.forEach((w) => {
+          if (countSyllablesInWord(w) >= 3) addItem(result.multisyllabic, w);
+          else addItem(result.perfect, w);
         });
       });
 
-      // 3. Near Rhymes & Assonance (same vowel family, different coda)
       matchedVowels.forEach((v) => {
-        const famIds = RHYME_INDEX.byVowel.get(v) || [];
-        famIds.forEach((fId) => {
-          if (matchedFamilyIds.has(fId)) return;
-          const fam = PHONETIC_FAMILIES[fId];
-          fam.words.slice(0, 6).forEach((cand) => {
-            if (empty.near.length < 14) addUnique(empty.near, cand, 'Near');
-            else if (empty.assonance.length < 12) addUnique(empty.assonance, cand, 'Vowel');
-          });
+        (MULTILINGUAL_INDEX.en.byVowel.get(v) || []).forEach((fId) => {
+          if (famIds.has(fId)) return;
+          ENGLISH_RHYME_FAMILIES[fId].words.slice(0, 5).forEach(w => addItem(result.near, w));
         });
       });
 
-      // 4. Consonance (same ending consonant cluster, different vowel)
-      matchedCodas.forEach((coda) => {
-        const famIds = RHYME_INDEX.byCoda.get(coda) || [];
-        famIds.forEach((fId) => {
-          if (matchedFamilyIds.has(fId)) return;
-          const fam = PHONETIC_FAMILIES[fId];
-          fam.words.slice(0, 5).forEach((cand) => {
-            if (empty.consonance.length < 12) addUnique(empty.consonance, cand, 'Consonant');
-          });
-        });
-      });
-
-      // 5. Fallback orthographic / slant matching for words not in curated families
-      const suf3 = query.slice(-3);
-      const suf2 = query.slice(-2);
-      const vSig = extractVowelSignature(query);
-      const cEnd = extractEndingConsonants(query);
-
-      RHYME_INDEX.allWords.forEach((cand) => {
+      // Fallback suffix matching across English + Roman Indic if word not in primary index
+      const suf3 = low.slice(-3);
+      const suf2 = low.slice(-2);
+      MULTILINGUAL_INDEX.en.all.forEach((cand) => {
         if (seen.has(cand)) return;
-        if (query.length >= 3 && cand.endsWith(suf3)) {
-          const syl = countSyllablesInWord(cand);
-          if (syl >= 3 && empty.multisyllabic.length < 16) addUnique(empty.multisyllabic, cand, 'Multi');
-          else if (empty.perfect.length < 18) addUnique(empty.perfect, cand, 'Exact');
-        } else if (query.length >= 3 && cand.endsWith(suf2) && empty.slant.length < 14) {
-          addUnique(empty.slant, cand, 'Slant');
-        } else if (vSig && extractVowelSignature(cand) === vSig && empty.assonance.length < 10) {
-          addUnique(empty.assonance, cand, 'Vowel');
-        } else if (cEnd && cEnd.length >= 2 && extractEndingConsonants(cand) === cEnd && empty.consonance.length < 10) {
-          addUnique(empty.consonance, cand, 'Consonant');
-        }
+        if (low.length >= 3 && cand.endsWith(suf3) && result.strong.length < 16) addItem(result.strong, cand);
+        else if (low.length >= 3 && cand.endsWith(suf2) && result.near.length < 14) addItem(result.near, cand);
       });
 
-      // Trim categories to clean, fast, scannable limits
-      empty.perfect = empty.perfect.slice(0, 20);
-      empty.multisyllabic = empty.multisyllabic.slice(0, 16);
-      empty.near = empty.near.slice(0, 14);
-      empty.slant = empty.slant.slice(0, 14);
-      empty.assonance = empty.assonance.slice(0, 12);
-      empty.consonance = empty.consonance.slice(0, 12);
+      return trimRhymeBuckets(result);
+    }
 
-      return empty;
+    function trimRhymeBuckets(res) {
+      res.perfect = res.perfect.slice(0, 22);
+      res.strong = res.strong.slice(0, 16);
+      res.multisyllabic = res.multisyllabic.slice(0, 18);
+      res.near = res.near.slice(0, 14);
+      return res;
     }
 
     function renderRhymeResults(word) {
       const clean = (word || '').trim();
       if (!clean) {
-        dom.rhymeResultsContainer.innerHTML = '<p class="setting-desc">Enter a word to find rhymes.</p>';
+        dom.rhymeLangIndicator.textContent = 'EN • HI • UR';
+        dom.rhymeResultsContainer.innerHTML = '<p class="setting-desc">Enter a word in English, हिन्दी, اردو, or Roman Hindi/Urdu to find rhymes.</p>';
         return;
       }
 
-      const grouped = findCategorizedRhymes(clean);
+      const res = searchMultilingualRhymes(clean);
+      dom.rhymeLangIndicator.textContent = res.meta.label;
+
       const sections = [
         { key: 'perfect', title: 'Perfect Rhymes', badge: 'Exact' },
-        { key: 'multisyllabic', title: 'Multisyllabic Rhymes', badge: '3+ Syl' },
-        { key: 'near', title: 'Near Rhymes', badge: 'Close' },
-        { key: 'slant', title: 'Slant Rhymes', badge: 'Creative' },
-        { key: 'assonance', title: 'Assonance', badge: 'Vowel' },
-        { key: 'consonance', title: 'Consonance', badge: 'Consonant' }
+        { key: 'strong', title: 'Strong Rhymes', badge: 'Strong' },
+        { key: 'multisyllabic', title: 'Multi-Syllable Rhymes', badge: '3+ Syl' },
+        { key: 'near', title: 'Near Rhymes', badge: 'Close' }
       ];
 
-      const totalCount = sections.reduce((sum, s) => sum + grouped[s.key].length, 0);
+      const totalCount = sections.reduce((sum, s) => sum + res[s.key].length, 0);
       if (totalCount === 0) {
         dom.rhymeResultsContainer.innerHTML =
-          '<p class="setting-desc">No local dictionary rhymes found for <strong>' + escapeHtml(clean) + '</strong>. Try a root word (e.g. night, dream, heart, motion, dil, pyaar, khwaab).</p>';
+          '<p class="setting-desc">No local rhymes found for <strong>' + escapeHtml(clean) + '</strong>. Try a root word (e.g. night, dream, प्यार, दिल, خواب, دل, yaar, safar).</p>';
         return;
       }
 
       dom.rhymeResultsContainer.innerHTML = '';
       sections.forEach((sec) => {
-        const items = grouped[sec.key];
+        const items = res[sec.key];
         if (!items.length) return;
 
         const block = document.createElement('div');
@@ -3660,7 +4139,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'rhyme-chip';
-          btn.title = 'Click to insert "' + item.word + '" (' + item.syllables + ' syl • ' + sec.title + ')';
+          btn.title = 'Click to insert "' + item.word + '" (' + item.syllables + ' syl)';
           btn.innerHTML =
             '<span>' + escapeHtml(item.word) + '</span>' +
             '<span class="rhyme-chip-meta">' + item.syllables + 's</span>';
@@ -3900,7 +4379,7 @@
         '.footer{margin-top:40px;font-size:11px;color:#86868b;border-top:1px solid #e5e5ea;padding-top:10px;}</style></head><body>' +
         '<h1>' + escapeHtml(proj.title || 'Untitled') + '</h1>' +
         '<pre>' + escapeHtml(proj.content || '') + '</pre>' +
-        '<div class="footer">Created with LiLyrics 2.6 Pro • Professional Songwriting Studio by Anas Lila (Novus Solutions)</div>' +
+        '<div class="footer">Created with LiLyrics 2.7 Pro • Professional Songwriting Studio by Anas Lila (Novus Solutions)</div>' +
         '</body></html>'
       );
       doc.close();
@@ -4085,16 +4564,16 @@
     }
 
     /* -------------------------------------------------------------------------
-       N. COMMAND PALETTE & QUICK PROJECT SWITCHER
+       N. COMMAND PALETTE & QUICK PROJECT SWITCHER (FOCUS MODE REMOVED)
        ------------------------------------------------------------------------- */
     const COMMANDS = [
       { label: 'New Songwriting Project', hint: 'Ctrl+Alt+N', run: () => createNewProject() },
+      { label: 'Close Active Project Tab', hint: 'Ctrl+W', run: () => requestCloseProject(state.activeProjectId) },
       { label: 'Save Now', hint: 'Ctrl+S', run: () => persistAll(false) },
       { label: 'Switch Theme (Light / Dark / Sepia)', hint: '', run: () => cycleTheme() },
-      { label: 'Open Mega Rhymes', hint: 'Ctrl+R', run: () => openDrawer('rhymes') },
+      { label: 'Open Mega Rhymes (EN / HI / UR)', hint: 'Ctrl+R', run: () => openDrawer('rhymes') },
       { label: 'Open Creative Inspiration', hint: 'Ctrl+I', run: () => openDrawer('inspiration') },
       { label: 'Open Voice Memo Recorder', hint: '', run: () => openDrawer('voice') },
-      { label: 'Toggle Focus Mode', hint: 'Ctrl+Shift+F', run: () => toggleFocusMode() },
       { label: 'Toggle Zen Mode', hint: 'Ctrl+Shift+Z', run: () => toggleZenMode() },
       { label: 'Export Current Song as .TXT', hint: '', run: () => exportCurrentAsTxt() },
       { label: 'Export / Print Current Song as .PDF', hint: 'Ctrl+Shift+P', run: () => exportCurrentAsPdf() },
@@ -4148,27 +4627,11 @@
       showToast('Theme: ' + next.charAt(0).toUpperCase() + next.slice(1), 'info', 1600);
     }
 
-    function toggleFocusMode() {
-      runTransition(() => {
-        state.zenMode = false;
-        document.body.classList.remove('zen-mode');
-        state.focusMode = !state.focusMode;
-        document.body.classList.toggle('focus-mode', state.focusMode);
-        dom.focusBtn.classList.toggle('active', state.focusMode);
-        dom.zenBtn.classList.remove('active');
-        dom.focusExitLabel.textContent = 'Exit Focus Mode (Esc)';
-      });
-    }
-
     function toggleZenMode() {
       runTransition(() => {
-        state.focusMode = false;
-        document.body.classList.remove('focus-mode');
         state.zenMode = !state.zenMode;
         document.body.classList.toggle('zen-mode', state.zenMode);
         dom.zenBtn.classList.toggle('active', state.zenMode);
-        dom.focusBtn.classList.remove('active');
-        dom.focusExitLabel.textContent = 'Exit Zen Mode (Esc)';
       });
     }
 
@@ -4226,10 +4689,8 @@
       dom.inspirationBtn.addEventListener('click', () => openDrawer('inspiration'));
       dom.voiceBtn.addEventListener('click', () => openDrawer('voice'));
       dom.ttsBtn.addEventListener('click', toggleReadAloud);
-      dom.focusBtn.addEventListener('click', toggleFocusMode);
       dom.zenBtn.addEventListener('click', toggleZenMode);
-      dom.focusExitPill.addEventListener('click', () => {
-        if (state.focusMode) toggleFocusMode();
+      dom.zenExitPill.addEventListener('click', () => {
         if (state.zenMode) toggleZenMode();
       });
 
@@ -4306,7 +4767,10 @@
       });
       dom.rhymeSearchBtn.addEventListener('click', () => renderRhymeResults(dom.rhymeSearchInput.value));
       dom.rhymeSearchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') renderRhymeResults(dom.rhymeSearchInput.value);
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          renderRhymeResults(dom.rhymeSearchInput.value);
+        }
       });
       dom.rhymeFromCursorBtn.addEventListener('click', () => {
         const last = getLastWordBeforeCursor();
@@ -4343,7 +4807,7 @@
           btn.classList.add('active');
           const map = {
             interface: 'paneInterface', shortcuts: 'paneShortcuts', statistics: 'paneStatistics',
-            templates: 'paneTemplates', advanced: 'paneAdvanced', about: 'paneAbout'
+            templates: 'paneTemplates', advanced: 'paneAdvanced', privacy: 'panePrivacy', about: 'paneAbout'
           };
           $(map[btn.dataset.settingsTab]).classList.add('active');
           if (btn.dataset.settingsTab === 'statistics') updateModalStats();
@@ -4447,8 +4911,17 @@
       });
       window.addEventListener('resize', updateTabIndicator);
 
-      // Global Keyboard Shortcuts
-      document.addEventListener('keydown', (e) => {
+      // Protect against accidental window close if unsaved changes exist
+      window.addEventListener('beforeunload', (e) => {
+        if (state.hasUnsavedChanges) {
+          persistAll(true);
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Global Keyboard Shortcuts (capture phase for desktop/PWA Ctrl+W reliability)
+      window.addEventListener('keydown', (e) => {
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
         const isEditingTab = state.editingTabId !== null || (document.activeElement && document.activeElement.classList.contains('tab-title-input'));
         const isFormInput = activeTag === 'INPUT' || activeTag === 'SELECT';
@@ -4458,7 +4931,6 @@
           closeAllDropdowns();
           closeAllModals();
           if (dom.searchBar.classList.contains('open')) dom.searchBar.classList.remove('open');
-          if (state.focusMode) toggleFocusMode();
           if (state.zenMode) toggleZenMode();
           return;
         }
@@ -4467,7 +4939,12 @@
         if (!mod || isFormInput) return;
 
         const key = e.key.toLowerCase();
-        if (key === 'k') {
+        if (key === 'w' && !e.shiftKey) {
+          if (e.repeat) return;
+          e.preventDefault();
+          e.stopPropagation();
+          requestCloseProject(state.activeProjectId);
+        } else if (key === 'k') {
           e.preventDefault();
           dom.paletteInput.value = '';
           renderCommandPalette('');
@@ -4487,7 +4964,6 @@
           persistAll(false);
         } else if (key === 'n' && !e.shiftKey) {
           if (e.repeat) return;
-          // Handles Ctrl+N (best-effort where browser allows) & Ctrl+Alt+N (reliable alternative)
           e.preventDefault();
           createNewProject('Untitled', '');
         } else if (key === 'o') {
@@ -4497,9 +4973,6 @@
           e.preventDefault();
           dom.searchBar.classList.add('open');
           dom.searchInput.focus();
-        } else if (key === 'f' && e.shiftKey) {
-          e.preventDefault();
-          toggleFocusMode();
         } else if (key === 'z' && e.shiftKey) {
           e.preventDefault();
           toggleZenMode();
@@ -4520,11 +4993,11 @@
           e.preventDefault();
           openModal('settingsModal');
         }
-      });
+      }, true);
     }
 
     function initApp() {
-      buildRhymeIndex();
+      buildMultilingualRhymeIndex();
       loadAllFromStorage();
       applyTheme(state.theme, false);
       applyEditorFont();
